@@ -243,7 +243,7 @@ function renderCampaigns(filterCategory = 'Semua') {
   const generateCardHtml = (c) => {
     const percentage = Math.min(100, Math.round((c.collected / c.target) * 100));
     return `
-      <article class="reveal group bg-white rounded-[28px] overflow-hidden border-2 border-sky-100 shadow-soft hover:-translate-y-2 hover:border-sky-600 transition-all duration-300 flex flex-col h-full">
+      <article class="reveal group bg-white rounded-[24px] overflow-hidden hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
         <div class="relative h-52 w-full overflow-hidden">
           <img src="${c.image}" alt="${c.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
           <span class="absolute top-3 left-3 text-xs font-semibold px-3 py-1 rounded-full ${c.categoryBadge}">${c.category}</span>
@@ -251,7 +251,7 @@ function renderCampaigns(filterCategory = 'Semua') {
         </div>
         <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
-            <h3 class="font-display font-semibold text-slate-900 text-xl leading-snug line-clamp-2 mb-2">${c.title}</h3>
+            <h3 class="font-display font-semibold uppercase text-[#141e7a] text-xl leading-snug line-clamp-2 mb-2">${c.title}</h3>
             <p class="text-sm text-slate-500 line-clamp-2 mb-5">${c.description}</p>
           </div>
           <div>
@@ -786,7 +786,7 @@ function observeReveals() {
 
 function initHeroSlider() {
   const hero = document.getElementById('hero');
-  if (!hero) return;
+  if (!hero || !hero.querySelector('.hero-slide')) return;
   const slides = [...hero.querySelectorAll('.hero-slide')];
   const dotsWrap = document.getElementById('hero-dots');
   let idx = 0, timer = null;
@@ -826,3 +826,12 @@ document.addEventListener('DOMContentLoaded', () => {
     toTop.classList.toggle('flex', show);
   }, { passive: true });
 });
+
+
+// Copy bank account number (How-to-help card)
+function copyRekening(card) {
+  const num = '032701566566564';
+  const hint = card.querySelector('[data-copy-hint]');
+  const done = () => { if (hint) { hint.textContent = 'Nomor rekening tersalin ✓'; setTimeout(() => (hint.textContent = 'Klik untuk menyalin nomor'), 2500); } };
+  if (navigator.clipboard) navigator.clipboard.writeText(num).then(done).catch(done); else done();
+}
