@@ -18,7 +18,7 @@ const AppData = {
       title: 'Tanggap Darurat Sembako & Pangan Jawa Tengah',
       category: 'Bencana',
       categoryBadge: 'bg-red-100 text-red-700',
-      image: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80',
+      image: 'img/waste2.jpg',
       target: 50000000,
       collected: 38500000,
       donorsCount: 412,
@@ -30,7 +30,7 @@ const AppData = {
       title: 'Beasiswa Perlengkapan Belajar Anak Yatim Piatu',
       category: 'Pendidikan',
       categoryBadge: 'bg-blue-100 text-blue-700',
-      image: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80',
+      image: 'img/orphan2.jpg',
       target: 75000000,
       collected: 52300000,
       donorsCount: 580,
@@ -42,7 +42,7 @@ const AppData = {
       title: 'Layanan Medis Keliling & Paket Nutrisi Lansia Dhuafa',
       category: 'Kesehatan',
       categoryBadge: 'bg-emerald-100 text-emerald-700',
-      image: 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80',
+      image: 'img/hug.jpg',
       target: 30000000,
       collected: 26800000,
       donorsCount: 295,
@@ -54,7 +54,7 @@ const AppData = {
       title: 'Pembangunan Sumur Bor Air Bersih Warga Kekeringan',
       category: 'Infrastruktur',
       categoryBadge: 'bg-amber-100 text-amber-700',
-      image: 'https://images.unsplash.com/photo-1665631154001-5f921d61a1a8?w=600&auto=format&fit=crop&w=800&q=80',
+      image: 'img/street1.jpg',
       target: 45000000,
       collected: 41200000,
       donorsCount: 340,
@@ -195,6 +195,9 @@ function navigateTo(sectionId) {
     }
   });
 
+  setTimeout(observeReveals, 50);
+  setTimeout(() => { if (window.lucide) lucide.createIcons(); }, 60);
+
   // Render chart if navigating to transparency
   if (sectionId === 'section-transparency') {
     setTimeout(initTransparencyChart, 100);
@@ -232,7 +235,7 @@ function renderCampaigns(filterCategory = 'Semua') {
   document.querySelectorAll('.filter-btn').forEach((btn) => {
     const key = btn.dataset.filter;
     const isActive = key.toLowerCase() === filterCategory.toLowerCase();
-    btn.className = `filter-btn px-4 py-2 rounded-xl text-xs border transition-all ${isActive ? 'font-semibold ' + activeStyle : 'font-medium ' + inactiveStyle}`;
+    btn.className = `filter-btn px-5 py-2.5 rounded-full text-sm border-2 transition-all ${isActive ? 'font-semibold ' + activeStyle : 'font-medium ' + inactiveStyle}`;
   });
 
   const filtered = filterCategory === 'Semua' ? AppData.campaigns : AppData.campaigns.filter((c) => c.category.toLowerCase() === filterCategory.toLowerCase());
@@ -240,54 +243,34 @@ function renderCampaigns(filterCategory = 'Semua') {
   const generateCardHtml = (c) => {
     const percentage = Math.min(100, Math.round((c.collected / c.target) * 100));
     return `
-      <div class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-soft shadow-card-hover flex flex-col h-full">
-        <div class="relative h-48 w-full overflow-hidden">
-          <img src="${c.image}" alt="${c.title}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" loading="lazy">
-          <span class="absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full ${c.categoryBadge}">
-            ${c.category}
-          </span>
-          <span class="absolute bottom-3 right-3 text-xs font-medium px-2 py-0.5 rounded bg-slate-900/75 text-white backdrop-blur-sm">
-            ${c.daysLeft} hari lagi
-          </span>
+      <article class="reveal group bg-white rounded-[28px] overflow-hidden border-2 border-sky-100 shadow-soft hover:-translate-y-2 hover:border-sky-600 transition-all duration-300 flex flex-col h-full">
+        <div class="relative h-52 w-full overflow-hidden">
+          <img src="${c.image}" alt="${c.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <span class="absolute top-3 left-3 text-xs font-semibold px-3 py-1 rounded-full ${c.categoryBadge}">${c.category}</span>
+          <span class="absolute bottom-3 right-3 text-xs font-semibold px-3 py-1 rounded-full bg-white text-[#141e7a]">${c.daysLeft} hari lagi</span>
         </div>
-        
-        <div class="p-5 flex-1 flex flex-col justify-between">
+        <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
-            <h3 class="font-bold text-slate-800 text-lg line-clamp-2 hover:text-sky-600 transition-colors mb-2">
-              ${c.title}
-            </h3>
-            <p class="text-xs text-slate-500 line-clamp-2 mb-4">
-              ${c.description}
-            </p>
+            <h3 class="font-display font-semibold text-slate-900 text-xl leading-snug line-clamp-2 mb-2">${c.title}</h3>
+            <p class="text-sm text-slate-500 line-clamp-2 mb-5">${c.description}</p>
           </div>
-
           <div>
-            <div class="space-y-1.5 mb-4">
-              <div class="flex justify-between text-xs font-medium">
-                <span class="text-slate-500">Terkumpul</span>
+            <div class="space-y-2 mb-5">
+              <div class="w-full bg-sky-100 rounded-full h-3 overflow-hidden">
+                <div class="bg-gradient-to-r from-[#38bdf8] to-[#2236b0] h-3 rounded-full transition-all duration-700" style="width: ${percentage}%"></div>
+              </div>
+              <div class="flex justify-between items-baseline text-xs">
+                <span><strong class="text-base text-slate-900">${formatRupiah(c.collected)}</strong> <span class="text-slate-400">terkumpul</span></span>
                 <span class="font-bold text-sky-600">${percentage}%</span>
               </div>
-              <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                <div class="bg-sky-600 h-2 rounded-full transition-all duration-500" style="width: ${percentage}%"></div>
-              </div>
-              <div class="flex justify-between items-center text-xs pt-1">
-                <span class="font-bold text-slate-800">${formatRupiah(c.collected)}</span>
-                <span class="text-slate-400">Target: ${formatRupiah(c.target)}</span>
-              </div>
             </div>
-
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-              <span class="text-xs text-slate-500 flex items-center gap-1">
-                <i data-lucide="users" class="w-3.5 h-3.5 text-slate-400"></i> ${c.donorsCount} Donatur
-              </span>
-              <button onclick="openDonationModal(${c.id})" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-xl shadow-sm transition-all flex items-center gap-1.5">
-                <span>Donasi</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-slate-500 flex items-center gap-1.5"><i data-lucide="users" class="w-4 h-4 text-slate-400"></i>${c.donorsCount} donatur</span>
+              <button onclick="openDonationModal(${c.id})" class="btn-sun px-5 py-2.5 text-sm flex items-center gap-1.5"><i data-lucide="heart" class="w-4 h-4 fill-current"></i>Donasi</button>
             </div>
           </div>
         </div>
-      </div>
+      </article>
     `;
   };
 
@@ -302,6 +285,7 @@ function renderCampaigns(filterCategory = 'Semua') {
   if (window.lucide) {
     window.lucide.createIcons();
   }
+  observeReveals();
 }
 
 // Donation Modal Flow
@@ -784,4 +768,61 @@ document.addEventListener('DOMContentLoaded', () => {
   if (window.lucide) {
     window.lucide.createIcons();
   }
+});
+
+
+// ===== Playful UI layer: scroll reveal, hero slider, back-to-top =====
+let revealObserver = null;
+function observeReveals() {
+  const els = document.querySelectorAll('.reveal:not(.in)');
+  if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('in')); return; }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); revealObserver.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }
+  els.forEach((e) => revealObserver.observe(e));
+}
+
+function initHeroSlider() {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+  const slides = [...hero.querySelectorAll('.hero-slide')];
+  const dotsWrap = document.getElementById('hero-dots');
+  let idx = 0, timer = null;
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'hero-dot' + (i === 0 ? ' active' : '');
+    b.setAttribute('aria-label', 'Slide ' + (i + 1));
+    b.onclick = () => { go(i); restart(); };
+    dotsWrap.appendChild(b);
+  });
+  const dots = [...dotsWrap.children];
+  function go(n) {
+    idx = (n + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+    dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+  function restart() {
+    clearInterval(timer);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    timer = setInterval(() => go(idx + 1), 6500);
+  }
+  document.getElementById('hero-prev').onclick = () => { go(idx - 1); restart(); };
+  document.getElementById('hero-next').onclick = () => { go(idx + 1); restart(); };
+  hero.addEventListener('mouseenter', () => clearInterval(timer));
+  hero.addEventListener('mouseleave', restart);
+  restart();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initHeroSlider();
+  observeReveals();
+  const toTop = document.getElementById('to-top');
+  window.addEventListener('scroll', () => {
+    if (!toTop) return;
+    const show = window.scrollY > 600;
+    toTop.classList.toggle('hidden', !show);
+    toTop.classList.toggle('flex', show);
+  }, { passive: true });
 });

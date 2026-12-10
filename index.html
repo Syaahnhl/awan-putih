@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Awan Putih Foundation — Platform Informasi & Manajemen Donasi Terpadu</title>
+    <title>Awan Putih Foundation — Perpanjangan Tangan Kasih</title>
+    <meta name="description" content="Donasi dana dan barang, lacak bantuan, dan lihat laporan transparan Awan Putih Foundation, Kabupaten Semarang." />
+    <link rel="icon" href="img/logo.png" />
 
     <!-- Tailwind CSS Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -11,7 +13,9 @@
       tailwind.config = {
         theme: {
           extend: {
+            fontFamily: { display: ['Fredoka', 'Poppins', 'sans-serif'], sans: ['Poppins', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
             colors: {
+              sky: { 50: '#eef1ff', 100: '#dfe5ff', 200: '#c3ceff', 300: '#93a5f5', 400: '#5b74e6', 500: '#3a54d4', 600: '#2236b0', 700: '#1c2d94', 800: '#172578', 900: '#141e7a' },
               brand: {
                 50: '#f0f9ff',
                 100: '#e0f2fe',
@@ -39,76 +43,35 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-500 selection:text-white min-h-screen flex flex-col justify-between">
+  <body class="bg-[#f5f7ff] text-slate-800 antialiased selection:bg-sky-500 selection:text-white min-h-screen flex flex-col justify-between">
     <!-- ==================== NAVIGATION BAR ==================== -->
-    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-xs transition-all">
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sky-100 transition-all">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between gap-3 xl:gap-4 h-16 sm:h-18">
-          <!-- Brand Logo -->
-          <div class="flex items-center gap-2.5 sm:gap-3 cursor-pointer group" onclick="navigateTo('section-home')">
-            <div class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-xl bg-gradient-brand flex items-center justify-center text-white shadow-md shadow-sky-500/25 group-hover:scale-105 transition-transform">
-              <svg class="w-5 h-5 sm:w-6 sm:h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="currentColor" fill-opacity="0.25" />
-                <path d="M12 12.8c-.6-.7-1.6-.8-2.2-.2-.6.6-.6 1.6 0 2.2l2.2 2.2 2.2-2.2c.6-.6.6-1.6 0-2.2-.6-.6-1.6-.5-2.2.2Z" fill="white" stroke="white" stroke-width="1" />
-              </svg>
-            </div>
-            <div>
-              <span class="text-base sm:text-lg font-black text-slate-900 tracking-tight leading-tight block">Awan Putih</span>
-            </div>
-          </div>
+        <div class="flex items-center justify-between gap-3 h-16 sm:h-[72px]">
+          <button class="flex items-center shrink-0" onclick="navigateTo('section-home')" aria-label="Awan Putih Foundation — Beranda">
+            <img src="img/logo.png" alt="Awan Putih Foundation" class="h-9 sm:h-11 w-auto" />
+          </button>
 
-          <!-- Desktop Navigation Links (Prevent line wrap, clean spacing & active indicator) -->
-          <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5 p-1 bg-slate-100/80 rounded-2xl border border-slate-200/60">
-            <button onclick="navigateTo('section-home')" data-target="section-home" class="nav-link whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-semibold text-sky-600 bg-white shadow-xs transition-all">Beranda</button>
-            <button
-              onclick="navigateTo('section-campaigns')"
-              data-target="section-campaigns"
-              class="nav-link whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all"
-            >
-              Program Donasi
-            </button>
-            <button
-              onclick="navigateTo('section-in-kind')"
-              data-target="section-in-kind"
-              class="nav-link whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-1.5"
-            >
+          <nav class="hidden lg:flex items-center gap-1 p-1.5 bg-sky-50 rounded-full border border-sky-100" aria-label="Navigasi utama">
+            <button onclick="navigateTo('section-home')" data-target="section-home" class="nav-link whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold text-sky-600 bg-white shadow-xs transition-all">Beranda</button>
+            <button onclick="navigateTo('section-campaigns')" data-target="section-campaigns" class="nav-link whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all">Program Donasi</button>
+            <button onclick="navigateTo('section-in-kind')" data-target="section-in-kind" class="nav-link whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-1.5">
               <span>Donasi Barang</span>
-              <span class="text-[9px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full font-bold">Logistik</span>
             </button>
-            <button
-              onclick="navigateTo('section-tracking')"
-              data-target="section-tracking"
-              class="nav-link whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-1.5"
-            >
-              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-600"></i>
-              <span>Lacak Bantuan</span>
+            <button onclick="navigateTo('section-tracking')" data-target="section-tracking" class="nav-link whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>Lacak Bantuan</span>
             </button>
-            <button
-              onclick="navigateTo('section-transparency')"
-              data-target="section-transparency"
-              class="nav-link whitespace-nowrap px-3.5 py-1.5 rounded-xl text-xs xl:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all"
-            >
-              Transparansi
-            </button>
+            <button onclick="navigateTo('section-transparency')" data-target="section-transparency" class="nav-link whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 transition-all">Transparansi</button>
           </nav>
 
-          <!-- Right Action Controls -->
           <div class="flex items-center gap-2 sm:gap-3">
-            <!-- Backoffice Button (Ghost border style) -->
-            <button
-              onclick="navigateTo('section-admin')"
-              data-target="section-admin"
-              class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-sky-700 bg-white/80 hover:bg-slate-50 border border-slate-200/90 rounded-xl transition-all whitespace-nowrap shadow-xs"
-            >
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-slate-500"></i>
-              <span class="hidden xl:inline">Dasbor Pengelola</span>
-              <span class="xl:hidden">Dasbor</span>
+            <button onclick="navigateTo('section-admin')" data-target="section-admin" class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-600 hover:text-sky-700 hover:bg-sky-50 rounded-full transition-all whitespace-nowrap" aria-label="Dasbor Pengelola">
+              <i data-lucide="shield-check" class="w-4 h-4"></i><span class="hidden xl:inline">Dasbor Pengelola</span>
             </button>
-
-            <!-- Primary CTA Button -->
-
-            <!-- Mobile Hamburger Toggle Button -->
-            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none transition-colors" aria-label="Menu Navigasi">
+            <button onclick="openDonationModal()" class="btn-sun hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-sm">
+              <i data-lucide="heart" class="w-4 h-4 fill-current"></i><span>Donasi</span>
+            </button>
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-full text-slate-700 hover:bg-sky-50 focus:outline-none transition-colors" aria-label="Menu Navigasi">
               <i data-lucide="menu" id="menu-icon-bars" class="w-6 h-6"></i>
               <i data-lucide="x" id="menu-icon-cross" class="w-6 h-6 hidden"></i>
             </button>
@@ -116,377 +79,251 @@
         </div>
       </div>
 
-      <!-- Mobile Dropdown Navigation Drawer -->
-      <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-slate-200/70 bg-white/95 backdrop-blur-md px-4 pt-3 pb-5 space-y-1.5 shadow-xl transition-all animate-fadeIn">
-        <button
-          onclick="
-            navigateTo('section-home');
-            toggleMobileMenu(true);
-          "
-          class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-sky-600 hover:bg-sky-50 flex items-center gap-2.5 transition-colors"
-        >
-          <i data-lucide="home" class="w-4 h-4"></i>
-          <span>Beranda</span>
-        </button>
-        <button
-          onclick="
-            navigateTo('section-campaigns');
-            toggleMobileMenu(true);
-          "
-          class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition-colors"
-        >
-          <i data-lucide="layers" class="w-4 h-4 text-slate-400"></i>
-          <span>Program Donasi Finansial</span>
-        </button>
-        <button
-          onclick="
-            navigateTo('section-in-kind');
-            toggleMobileMenu(true);
-          "
-          class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center justify-between transition-colors"
-        >
-          <div class="flex items-center gap-2.5">
-            <i data-lucide="package" class="w-4 h-4 text-emerald-600"></i>
-            <span>Donasi Barang & Logistik</span>
-          </div>
-          <span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-bold">Logistik</span>
-        </button>
-        <button
-          onclick="
-            navigateTo('section-tracking');
-            toggleMobileMenu(true);
-          "
-          class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition-colors"
-        >
-          <i data-lucide="map-pin" class="w-4 h-4 text-sky-600"></i>
-          <span>Lacak Bantuan (Cek Resi)</span>
-        </button>
-        <button
-          onclick="
-            navigateTo('section-transparency');
-            toggleMobileMenu(true);
-          "
-          class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2.5 transition-colors"
-        >
-          <i data-lucide="pie-chart" class="w-4 h-4 text-slate-400"></i>
-          <span>Laporan Transparansi Publik</span>
-        </button>
-        <div class="pt-2 border-t border-slate-100 mt-2">
-          <button
-            onclick="
-              navigateTo('section-admin');
-              toggleMobileMenu(true);
-            "
-            class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-2 bg-slate-50 border border-slate-200/60 transition-colors"
-          >
-            <i data-lucide="shield-check" class="w-4 h-4 text-sky-600"></i>
-            <span>Masuk Dasbor Pengelola Yayasan</span>
-          </button>
+      <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-sky-100 bg-white px-4 pt-3 pb-5 space-y-1 shadow-xl">
+        <button onclick="navigateTo('section-home');toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-2xl text-sm font-semibold text-sky-600 hover:bg-sky-50 flex items-center gap-3"><i data-lucide="home" class="w-5 h-5"></i><span>Beranda</span></button>
+        <button onclick="navigateTo('section-campaigns');toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-2xl text-sm font-medium text-slate-700 hover:bg-sky-50 flex items-center gap-3"><i data-lucide="layers" class="w-5 h-5 text-sky-500"></i><span>Program Donasi</span></button>
+        <button onclick="navigateTo('section-in-kind');toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-2xl text-sm font-medium text-slate-700 hover:bg-sky-50 flex items-center gap-3"><i data-lucide="package" class="w-5 h-5 text-sky-500"></i><span>Donasi Barang & Logistik</span></button>
+        <button onclick="navigateTo('section-tracking');toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-2xl text-sm font-medium text-slate-700 hover:bg-sky-50 flex items-center gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-sky-500"></i><span>Lacak Bantuan (Cek Resi)</span></button>
+        <button onclick="navigateTo('section-transparency');toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-2xl text-sm font-medium text-slate-700 hover:bg-sky-50 flex items-center gap-3"><i data-lucide="pie-chart" class="w-5 h-5 text-sky-500"></i><span>Laporan Transparansi</span></button>
+        <div class="pt-2 mt-2 border-t border-sky-100">
+          <button onclick="navigateTo('section-admin');toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-2xl text-xs font-semibold text-slate-700 bg-sky-50 flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-sky-600"></i><span>Dasbor Pengelola Yayasan</span></button>
         </div>
       </div>
     </header>
+
+    <!-- Sticky mobile CTA + back to top -->
+    <div class="sticky-cta sm:hidden">
+      <button onclick="openDonationModal()" class="btn-sun w-full py-3.5 text-sm flex items-center justify-center gap-2"><i data-lucide="heart" class="w-4 h-4 fill-current"></i><span>Donasi Sekarang</span></button>
+    </div>
+    <button id="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="hidden w-11 h-11 rounded-full bg-sky-600 text-white shadow-lg items-center justify-center hover:bg-sky-700 transition" aria-label="Kembali ke atas"><i data-lucide="arrow-up" class="w-5 h-5"></i></button>
 
     <!-- ==================== MAIN CONTENT SECTIONS ==================== -->
     <main class="flex-grow">
       <!-- 1. SECTION: HOME / BERANDA -->
       <section id="section-home" class="transition-opacity duration-300">
-        <!-- Hero Banner -->
-        <div class="relative overflow-hidden bg-gradient-hero py-12 sm:py-16 lg:py-20 border-b border-slate-200/70">
-          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <!-- Left Content Column -->
-              <div class="lg:col-span-7 space-y-6">
-                <!-- Trust Badge -->
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-800 text-xs font-semibold shadow-xs">
-                  <span class="flex h-2 w-2 relative">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
-                  </span>
-                  <span>Platform Terpadu Donasi Finansial & Logistik Tanggap Bencana</span>
-                </div>
+        <!-- HERO SLIDER -->
+        <div class="hero" id="hero" aria-roledescription="carousel" aria-label="Sorotan Awan Putih Foundation">
+          <svg class="cloud z-10" style="top:12%;width:150px;animation-duration:60s" viewBox="0 0 120 60" fill="#fff" fill-opacity=".14"><path d="M95 52H28A22 22 0 1 1 48 22 28 28 0 0 1 100 26a13 13 0 0 1-5 26Z"/></svg>
+          <svg class="cloud z-10" style="top:48%;width:100px;animation-duration:85s;animation-delay:-30s" viewBox="0 0 120 60" fill="#fff" fill-opacity=".1"><path d="M95 52H28A22 22 0 1 1 48 22 28 28 0 0 1 100 26a13 13 0 0 1-5 26Z"/></svg>
 
-                <!-- Main Headline with High-Contrast Gradient -->
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
-                  Mengubah Setiap Kebaikan Menjadi <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 via-blue-600 to-teal-700">Senyuman yang Nyata.</span>
-                </h1>
-
-                <p class="text-sm sm:text-base lg:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl">
-                  Awan Putih Foundation menghubungkan donatur dengan posko bencana melalui otomasi verifikasi donasi dana dan <strong class="text-slate-800 font-semibold">live tracking</strong> distribusi logistik sembako hingga ke tangan
-                  pengungsi secara transparan.
-                </p>
-
-                <!-- CTA Group: 2 Clean Action Buttons + Reassurance Micro-Copy -->
-                <div class="space-y-3 pt-1">
-                  <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-                    <button
-                      onclick="navigateTo('section-campaigns')"
-                      class="px-6 py-3.5 rounded-2xl bg-gradient-brand text-white font-bold text-sm shadow-lg shadow-sky-600/30 hover:shadow-xl hover:shadow-sky-600/40 hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center gap-2"
-                    >
-                      <i data-lucide="heart" class="w-4 h-4 fill-white"></i>
-                      <span>Donasi Dana Sekarang</span>
-                    </button>
-                    <button
-                      onclick="navigateTo('section-in-kind')"
-                      class="px-6 py-3.5 rounded-2xl bg-white text-slate-800 font-bold text-sm border border-slate-200 hover:bg-slate-50 shadow-soft hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center gap-2"
-                    >
-                      <i data-lucide="package" class="w-4 h-4 text-emerald-600"></i>
-                      <span>Kirim Bantuan Barang</span>
-                    </button>
-                  </div>
-
-                  <!-- Reassurance Micro-Copy -->
-                  <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 font-medium pt-4">
-                    <span class="inline-flex items-center gap-1.5">
-                      <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
-                      <span>100% Audit WTP Terbuka</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                      <i data-lucide="zap" class="w-4 h-4 text-amber-500"></i>
-                      <span>Verifikasi QRIS Instan</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                      <i data-lucide="compass" class="w-4 h-4 text-sky-600"></i>
-                      <span>Live Resi Pengiriman</span>
-                    </span>
-                  </div>
-                </div>
-
-                <!-- Quick Value Badges: 4 Modern Metric Cards (No Truncate, Guaranteed Readability) -->
-                <div class="grid grid-cols-2 gap-3 sm:gap-4 pt-8 border-t border-slate-200/80">
-                  <!-- Metric 1: Total Dana -->
-                  <div class="p-3.5 sm:p-4 rounded-2xl bg-white/90 border border-slate-200/90 shadow-xs hover:border-sky-300 hover:shadow-soft transition-all">
-                    <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[11px] font-semibold text-slate-500">Dana Terhimpun</span>
-                      <div class="w-7 h-7 rounded-lg bg-sky-50 flex items-center justify-center text-sky-600">
-                        <i data-lucide="wallet" class="w-4 h-4"></i>
-                      </div>
-                    </div>
-                    <p class="text-base sm:text-lg xl:text-xl font-black text-slate-900 tracking-tight whitespace-nowrap" id="stat-total-dana" title="Rp 284.500.000">Rp 284.500.000</p>
-                    <p class="text-[10px] sm:text-[11px] text-emerald-600 font-bold mt-1 flex items-center gap-1">
-                      <i data-lucide="trending-up" class="w-3 h-3"></i>
-                      <span>Otomatis terverifikasi</span>
-                    </p>
-                  </div>
-
-                  <!-- Metric 2: Bantuan Logistik -->
-                  <div class="p-3.5 sm:p-4 rounded-2xl bg-white/90 border border-slate-200/90 shadow-xs hover:border-emerald-300 hover:shadow-soft transition-all">
-                    <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[11px] font-semibold text-slate-500">Bantuan Logistik</span>
-                      <div class="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
-                        <i data-lucide="package" class="w-4 h-4"></i>
-                      </div>
-                    </div>
-                    <p class="text-base sm:text-lg xl:text-xl font-black text-emerald-600 tracking-tight whitespace-nowrap" id="stat-total-barang">1.420 Paket</p>
-                    <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium mt-1">Tersortir & tersebar</p>
-                  </div>
-
-                  <!-- Metric 3: Donatur Terlibat -->
-                  <div class="p-3.5 sm:p-4 rounded-2xl bg-white/90 border border-slate-200/90 shadow-xs hover:border-indigo-300 hover:shadow-soft transition-all">
-                    <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[11px] font-semibold text-slate-500">Donatur Terlibat</span>
-                      <div class="w-7 h-7 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
-                        <i data-lucide="users" class="w-4 h-4"></i>
-                      </div>
-                    </div>
-                    <p class="text-base sm:text-lg xl:text-xl font-black text-indigo-600 tracking-tight whitespace-nowrap" id="stat-total-donatur">3.850 Orang</p>
-                    <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium mt-1">Seluruh Indonesia</p>
-                  </div>
-
-                  <!-- Metric 4: Opini Audit -->
-                  <div class="p-3.5 sm:p-4 rounded-2xl bg-white/90 border border-slate-200/90 shadow-xs hover:border-amber-300 hover:shadow-soft transition-all">
-                    <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[11px] font-semibold text-slate-500">Transparansi Audit</span>
-                      <div class="w-7 h-7 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600">
-                        <i data-lucide="shield-check" class="w-4 h-4"></i>
-                      </div>
-                    </div>
-                    <p class="text-base sm:text-lg xl:text-xl font-black text-amber-600 tracking-tight whitespace-nowrap">100% WTP</p>
-                    <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium mt-1">KAP Independen</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Right Column: Interactive Real-Time Logistics Tracking Card -->
-              <div class="lg:col-span-5">
-                <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-slate-200/60 space-y-5 relative overflow-hidden">
-                  <!-- Ambient Glow Background -->
-                  <div class="absolute -top-16 -right-16 w-40 h-40 bg-sky-100 rounded-full blur-3xl pointer-events-none opacity-50"></div>
-
-                  <!-- Header Card with LIVE Badge -->
-                  <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                    <div class="flex items-center gap-2.5">
-                      <div class="w-9 h-9 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600">
-                        <i data-lucide="radar" class="w-4.5 h-4.5"></i>
-                      </div>
-                      <div>
-                        <h4 class="font-bold text-slate-900 text-sm">Pelacakan Donasi Real-Time</h4>
-                        <p class="text-[11px] text-slate-500">Transparansi posisi bantuan publik</p>
-                      </div>
-                    </div>
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] font-bold text-emerald-700">
-                      <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                      </span>
-                      <span>LIVE STATUS</span>
-                    </span>
-                  </div>
-
-                  <!-- Fast Tracking Input Form -->
-                  <div class="space-y-2">
-                    <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
-                      <span>Nomor Resi / Token Donasi:</span>
-                      <span class="text-[10px] text-sky-600 font-mono font-bold">AWP-LOG-8821</span>
-                    </div>
-                    <div class="flex gap-2">
-                      <div class="relative flex-1">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-                        <input
-                          type="text"
-                          id="home-tracking-input"
-                          placeholder="Masukkan Nomor Resi..."
-                          value="AWP-LOG-8821"
-                          class="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono font-bold text-slate-800 focus:ring-2 focus:ring-sky-500 focus:outline-none uppercase"
-                        />
-                      </div>
-                      <button
-                        onclick="
-                          document.getElementById('tracking-input').value = document.getElementById('home-tracking-input').value;
-                          navigateTo('section-tracking');
-                          executeTrackingSearch();
-                        "
-                        class="px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5 shrink-0"
-                      >
-                        <i data-lucide="compass" class="w-3.5 h-3.5"></i>
-                        <span>Lacak</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- Stepper Progress with Informative Stage Labels -->
-                  <div class="bg-slate-50/90 rounded-2xl p-4 border border-slate-100 space-y-3.5">
-                    <div class="flex items-center justify-between text-xs">
-                      <span class="font-mono text-slate-500 text-[11px]">Resi: <strong class="text-sky-700">AWP-LOG-8821</strong></span>
-                      <span class="px-2.5 py-0.5 rounded-full bg-amber-100/90 text-amber-800 font-bold text-[10px] border border-amber-200/60">Dalam Pengiriman</span>
-                    </div>
-
-                    <!-- Step Indicator Dots with Clear Stage Labels -->
-                    <div class="relative pt-1">
-                      <div class="flex items-center justify-between relative z-10">
-                        <!-- Step 1 -->
-                        <div class="flex flex-col items-center">
-                          <div class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shadow-xs">✓</div>
-                          <span class="text-[9px] font-semibold text-slate-600 mt-1">Diterima</span>
-                        </div>
-                        <div class="h-0.5 flex-1 bg-emerald-500 -mt-3.5"></div>
-
-                        <!-- Step 2 -->
-                        <div class="flex flex-col items-center">
-                          <div class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shadow-xs">✓</div>
-                          <span class="text-[9px] font-semibold text-slate-600 mt-1">Sortir</span>
-                        </div>
-                        <div class="h-0.5 flex-1 bg-emerald-500 -mt-3.5"></div>
-
-                        <!-- Step 3 (Active) -->
-                        <div class="flex flex-col items-center">
-                          <div class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs font-bold ring-4 ring-amber-100 shadow-xs">3</div>
-                          <span class="text-[9px] font-bold text-amber-700 mt-1">Dikirim</span>
-                        </div>
-                        <div class="h-0.5 flex-1 bg-slate-200 -mt-3.5"></div>
-
-                        <!-- Step 4 -->
-                        <div class="flex flex-col items-center">
-                          <div class="w-7 h-7 rounded-full bg-slate-200 text-slate-400 flex items-center justify-center text-xs font-bold">4</div>
-                          <span class="text-[9px] font-semibold text-slate-400 mt-1">Tiba</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Live Dispatch Alert Card -->
-                    <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/70 text-amber-950 text-xs">
-                      <div class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 mt-0.5">
-                        <i data-lucide="truck" class="w-3.5 h-3.5"></i>
-                      </div>
-                      <div class="space-y-0.5 flex-1 min-w-0">
-                        <div class="flex items-center justify-between text-[11px]">
-                          <span class="font-bold text-amber-900">Armada Rescue #AWP-02</span>
-                          <span class="text-[10px] text-amber-700 font-semibold">12 mnt lalu</span>
-                        </div>
-                        <p class="text-amber-800 text-[11px] leading-snug">Melintas Jalur Pantura menuju Posko Pengungsian Balai Desa. ETA 45 menit.</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Card Footer CTA Link -->
-                  <button
-                    onclick="
-                      document.getElementById('tracking-input').value = 'AWP-LOG-8821';
-                      navigateTo('section-tracking');
-                      executeTrackingSearch();
-                    "
-                    class="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-200 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
-                  >
-                    <span>Lihat Riwayat & Koordinat Pelacakan Lengkap</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                  </button>
+          <div class="hero-slide active" data-slide="0">
+            <div class="bg" style="background-image:url('img/hug.jpg')"></div>
+            <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center" style="min-height:min(88svh,720px)">
+              <div class="hero-content max-w-2xl py-20 space-y-6">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur text-xs font-semibold border border-white/25"><i data-lucide="heart-handshake" class="w-4 h-4 text-[#ffc933]"></i>Yayasan Awan Putih Peduli · Kab. Semarang</span>
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05]">Jadilah <span class="text-[#38bdf8]">perpanjangan tangan</span> kasih.</h1>
+                <p class="text-base sm:text-lg text-white/85 max-w-xl">Setiap donasi Anda sampai ke keluarga yang membutuhkan — dan bisa Anda lacak sendiri, langkah demi langkah.</p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button onclick="navigateTo('section-campaigns')" class="btn-sun px-7 py-3.5 text-sm sm:text-base inline-flex items-center gap-2"><i data-lucide="heart" class="w-5 h-5 fill-current"></i>Donasi Sekarang</button>
+                  <button onclick="document.getElementById('cerita').scrollIntoView({behavior:'smooth'})" class="btn-ghost px-7 py-3.5 text-sm sm:text-base">Lihat Cerita Kami</button>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Highlight Programs Section -->
-        <div class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
-            <div>
-              <span class="text-xs font-bold tracking-wider uppercase text-sky-600">Pilihan Donasi Mendesak</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Program Bantuan Kemanusiaan</h2>
+          <div class="hero-slide" data-slide="1">
+            <div class="bg" style="background-image:url('img/orphan2.jpg')"></div>
+            <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center" style="min-height:min(88svh,720px)">
+              <div class="hero-content max-w-2xl py-20 space-y-6">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur text-xs font-semibold border border-white/25"><i data-lucide="package" class="w-4 h-4 text-[#ffc933]"></i>Donasi Barang & Logistik</span>
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05]">Punya barang layak? <span class="text-[#38bdf8]">Kirim kebahagiaan.</span></h1>
+                <p class="text-base sm:text-lg text-white/85 max-w-xl">Sembako, pakaian, buku — isi formulir 2 menit, dapatkan nomor resi, dan pantau perjalanannya sampai tiba.</p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button onclick="navigateTo('section-in-kind')" class="btn-sun px-7 py-3.5 text-sm sm:text-base inline-flex items-center gap-2"><i data-lucide="gift" class="w-5 h-5"></i>Kirim Bantuan Barang</button>
+                  <button onclick="navigateTo('section-tracking')" class="btn-ghost px-7 py-3.5 text-sm sm:text-base">Lacak Resi</button>
+                </div>
+              </div>
             </div>
-            <button onclick="navigateTo('section-campaigns')" class="mt-4 md:mt-0 text-sm font-semibold text-sky-600 hover:text-sky-700 flex items-center gap-1">
-              <span>Lihat Semua Program</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
           </div>
 
-          <div id="home-campaigns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Populated by JS -->
+          <div class="hero-slide" data-slide="2">
+            <div class="bg" style="background-image:url('img/team.jpg')"></div>
+            <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center" style="min-height:min(88svh,720px)">
+              <div class="hero-content max-w-2xl py-20 space-y-6">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur text-xs font-semibold border border-white/25"><i data-lucide="shield-check" class="w-4 h-4 text-[#ffc933]"></i>Legal & Transparan</span>
+                <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05]">Terbuka, <span class="text-[#38bdf8]">bisa diaudit</span>, dapat dipercaya.</h1>
+                <p class="text-base sm:text-lg text-white/85 max-w-xl">Terdaftar resmi di Kemenkumham. Laporan dana dan penyaluran bisa dilihat siapa saja, kapan saja.</p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button onclick="navigateTo('section-transparency')" class="btn-sun px-7 py-3.5 text-sm sm:text-base inline-flex items-center gap-2"><i data-lucide="pie-chart" class="w-5 h-5"></i>Lihat Laporan</button>
+                  <button onclick="document.getElementById('tentang').scrollIntoView({behavior:'smooth'})" class="btn-ghost px-7 py-3.5 text-sm sm:text-base">Tentang Kami</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute z-30 left-0 right-0 bottom-24 sm:bottom-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between pointer-events-none">
+            <div class="flex items-center gap-2 pointer-events-auto" id="hero-dots" role="tablist" aria-label="Pilih slide"></div>
+            <div class="hidden sm:flex items-center gap-2 pointer-events-auto">
+              <button class="hero-arrow" id="hero-prev" aria-label="Slide sebelumnya"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+              <button class="hero-arrow" id="hero-next" aria-label="Slide berikutnya"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            </div>
+          </div>
+          <svg class="absolute bottom-0 left-0 w-full z-20" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#f5f7ff" d="M0 60c60-30 120-30 180 0s120 30 180 0 120-30 180 0 120 30 180 0 120-30 180 0 120 30 180 0 120-30 180 0 120 30 180 0V90H0Z"/></svg>
+        </div>
+
+        <!-- IMPACT STATS -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-30">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <div class="reveal bg-white rounded-3xl p-5 border-2 border-sky-100 shadow-soft">
+              <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-3"><i data-lucide="wallet" class="w-5 h-5"></i></div>
+              <p class="font-display text-xl sm:text-2xl font-semibold text-slate-900 whitespace-nowrap" id="stat-total-dana" title="Rp 284.500.000">Rp 284.500.000</p>
+              <p class="text-xs text-slate-500 mt-1">Dana terhimpun · terverifikasi otomatis</p>
+            </div>
+            <div class="reveal bg-white rounded-3xl p-5 border-2 border-sky-100 shadow-soft" style="transition-delay:.08s">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3"><i data-lucide="package" class="w-5 h-5"></i></div>
+              <p class="font-display text-xl sm:text-2xl font-semibold text-slate-900 whitespace-nowrap" id="stat-total-barang">1.420 Paket</p>
+              <p class="text-xs text-slate-500 mt-1">Bantuan logistik tersalurkan</p>
+            </div>
+            <div class="reveal bg-white rounded-3xl p-5 border-2 border-sky-100 shadow-soft" style="transition-delay:.16s">
+              <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3"><i data-lucide="users" class="w-5 h-5"></i></div>
+              <p class="font-display text-xl sm:text-2xl font-semibold text-slate-900 whitespace-nowrap" id="stat-total-donatur">3.850 Orang</p>
+              <p class="text-xs text-slate-500 mt-1">Donatur berbagi kebaikan</p>
+            </div>
+            <div class="reveal bg-white rounded-3xl p-5 border-2 border-sky-100 shadow-soft" style="transition-delay:.24s">
+              <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-3"><i data-lucide="badge-check" class="w-5 h-5"></i></div>
+              <p class="font-display text-xl sm:text-2xl font-semibold text-slate-900 whitespace-nowrap">100% WTP</p>
+              <p class="text-xs text-slate-500 mt-1">Opini audit KAP independen</p>
+            </div>
           </div>
         </div>
 
-        <!-- Feature Pillars -->
-        <div class="bg-white py-16 border-y border-slate-100">
+        <!-- VALUES MARQUEE -->
+        <div class="mt-14 bg-[#141e7a] text-white py-4 overflow-hidden -rotate-1 scale-[1.02]" aria-hidden="true">
+          <div class="marquee font-display text-xl sm:text-2xl">
+            <div class="flex items-center gap-8 pr-8 shrink-0"><span>Integritas</span><i data-lucide="heart" class="w-5 h-5 text-[#ffc933] fill-current"></i><span>Kasih</span><i data-lucide="sparkles" class="w-5 h-5 text-[#38bdf8]"></i><span>Pelayanan</span><i data-lucide="heart" class="w-5 h-5 text-[#ffc933] fill-current"></i><span>Transparansi</span><i data-lucide="sparkles" class="w-5 h-5 text-[#38bdf8]"></i><span>Kepedulian</span><i data-lucide="heart" class="w-5 h-5 text-[#ffc933] fill-current"></i><span>Harapan</span><i data-lucide="sparkles" class="w-5 h-5 text-[#38bdf8]"></i></div>
+            <div class="flex items-center gap-8 pr-8 shrink-0"><span>Integritas</span><i data-lucide="heart" class="w-5 h-5 text-[#ffc933] fill-current"></i><span>Kasih</span><i data-lucide="sparkles" class="w-5 h-5 text-[#38bdf8]"></i><span>Pelayanan</span><i data-lucide="heart" class="w-5 h-5 text-[#ffc933] fill-current"></i><span>Transparansi</span><i data-lucide="sparkles" class="w-5 h-5 text-[#38bdf8]"></i><span>Kepedulian</span><i data-lucide="heart" class="w-5 h-5 text-[#ffc933] fill-current"></i><span>Harapan</span><i data-lucide="sparkles" class="w-5 h-5 text-[#38bdf8]"></i></div>
+          </div>
+        </div>
+
+        <!-- PROGRAM UNGGULAN -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20" id="program">
+          <div class="reveal text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block px-4 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold tracking-wide">PROGRAM UNGGULAN</span>
+            <h2 class="text-3xl sm:text-5xl font-semibold text-slate-900 mt-4">Enam cara kami <span class="text-sky-600">menyentuh hidup</span></h2>
+            <p class="text-slate-500 mt-3">Dari panti asuhan sampai lansia yang hidup sendiri — semua bermula dari satu kepedulian.</p>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="tile reveal"><div class="ico wiggle bg-sky-100 text-sky-600 mb-5"><i data-lucide="house-heart" class="w-7 h-7"></i></div><h3 class="font-display text-xl font-semibold text-slate-900">Shelter & Panti Asuhan</h3><p class="text-sm text-slate-500 mt-2">Merawat dan mendukung anak yatim serta anak-anak yang hidup di bawah garis kemiskinan.</p></div>
+            <div class="tile reveal" style="transition-delay:.06s"><div class="ico wiggle bg-amber-100 text-amber-600 mb-5"><i data-lucide="users-round" class="w-7 h-7"></i></div><h3 class="font-display text-xl font-semibold text-slate-900">Pendampingan Lansia</h3><p class="text-sm text-slate-500 mt-2">Bantuan dan kebersamaan bagi lansia yang hidup sendiri atau berada di panti jompo.</p></div>
+            <div class="tile reveal" style="transition-delay:.12s"><div class="ico wiggle bg-indigo-100 text-indigo-600 mb-5"><i data-lucide="graduation-cap" class="w-7 h-7"></i></div><h3 class="font-display text-xl font-semibold text-slate-900">Beasiswa & Pendidikan</h3><p class="text-sm text-slate-500 mt-2">Beasiswa, belajar non-formal, dan pelatihan keterampilan untuk anak kurang mampu.</p></div>
+            <div class="tile reveal"><div class="ico wiggle bg-emerald-100 text-emerald-600 mb-5"><i data-lucide="trending-up" class="w-7 h-7"></i></div><h3 class="font-display text-xl font-semibold text-slate-900">Pemberdayaan Ekonomi</h3><p class="text-sm text-slate-500 mt-2">Bantuan usaha dan pelatihan untuk warga berpenghasilan rendah dan pedagang kaki lima.</p></div>
+            <div class="tile reveal" style="transition-delay:.06s"><div class="ico wiggle bg-rose-100 text-rose-600 mb-5"><i data-lucide="hand-heart" class="w-7 h-7"></i></div><h3 class="font-display text-xl font-semibold text-slate-900">Bantuan Sosial</h3><p class="text-sm text-slate-500 mt-2">Paket sembako, alas kaki, dan kebutuhan pokok bagi keluarga yang membutuhkan.</p></div>
+            <div class="tile reveal" style="transition-delay:.12s"><div class="ico wiggle bg-cyan-100 text-cyan-600 mb-5"><i data-lucide="stethoscope" class="w-7 h-7"></i></div><h3 class="font-display text-xl font-semibold text-slate-900">Perawatan Khusus</h3><p class="text-sm text-slate-500 mt-2">Doa dan bantuan medis bagi keluarga prasejahtera yang berjuang melawan sakit atau disabilitas.</p></div>
+          </div>
+        </div>
+
+        <!-- DONASI MENDESAK -->
+        <div class="bg-white py-20 border-y border-sky-100">
           <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12">
-              <span class="text-xs font-bold tracking-wider uppercase text-sky-600">Keunggulan Sistem Terpadu</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Standar Baru Transparansi Donasi</h2>
-              <p class="text-sm text-slate-500 mt-2">Menghilangkan keraguan donatur dengan teknologi pemantauan end-to-end.</p>
+            <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div>
+                <span class="inline-block px-4 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold tracking-wide">DONASI MENDESAK</span>
+                <h2 class="text-3xl sm:text-5xl font-semibold text-slate-900 mt-4">Mulai dari yang paling butuh</h2>
+              </div>
+              <button onclick="navigateTo('section-campaigns')" class="self-start md:self-auto px-5 py-2.5 rounded-full border-2 border-sky-600 text-sky-600 font-semibold text-sm hover:bg-sky-600 hover:text-white transition flex items-center gap-2"><span>Lihat Semua Program</span><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
             </div>
+            <div id="home-campaigns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+          </div>
+        </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
-                <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
-                  <i data-lucide="zap" class="w-6 h-6"></i>
-                </div>
-                <h3 class="font-bold text-slate-900 text-lg">Otomasi Verifikasi Instan</h3>
-                <p class="text-xs text-slate-500 leading-relaxed">Pembayaran donasi finansial diverifikasi secara otomatis melalui webhook perbankan dan e-wallet dalam hitungan detik dengan penerbitan E-Receipt ber-QR code resmi.</p>
-              </div>
+        <!-- CARA DONASI 3 LANGKAH -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div class="reveal text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block px-4 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold tracking-wide">SEMUDAH 1-2-3</span>
+            <h2 class="text-3xl sm:text-5xl font-semibold text-slate-900 mt-4">Berbagi itu gampang</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="reveal text-center p-8 rounded-[32px] bg-white border-2 border-sky-100"><div class="w-16 h-16 mx-auto rounded-full bg-[#ffc933] text-[#141e7a] font-display text-3xl font-semibold flex items-center justify-center mb-5 bob">1</div><h3 class="font-display text-xl font-semibold">Pilih program</h3><p class="text-sm text-slate-500 mt-2">Temukan kampanye yang menyentuh hatimu, atau kirim barang langsung.</p></div>
+            <div class="reveal text-center p-8 rounded-[32px] bg-white border-2 border-sky-100" style="transition-delay:.1s"><div class="w-16 h-16 mx-auto rounded-full bg-[#38bdf8] text-[#141e7a] font-display text-3xl font-semibold flex items-center justify-center mb-5 bob" style="animation-delay:.4s">2</div><h3 class="font-display text-xl font-semibold">Bayar semudah scan</h3><p class="text-sm text-slate-500 mt-2">QRIS, e-wallet, atau transfer bank. Terverifikasi otomatis, tanpa konfirmasi manual.</p></div>
+            <div class="reveal text-center p-8 rounded-[32px] bg-white border-2 border-sky-100" style="transition-delay:.2s"><div class="w-16 h-16 mx-auto rounded-full bg-[#2236b0] text-white font-display text-3xl font-semibold flex items-center justify-center mb-5 bob" style="animation-delay:.8s">3</div><h3 class="font-display text-xl font-semibold">Pantau sampai tiba</h3><p class="text-sm text-slate-500 mt-2">Terima e-receipt dan lacak bantuanmu lewat nomor resi.</p></div>
+          </div>
+        </div>
 
-              <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
-                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                  <i data-lucide="boxes" class="w-6 h-6"></i>
+        <!-- LACAK BANTUAN -->
+        <div class="bg-[#141e7a] text-white py-20 relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#2236b0] opacity-60"></div>
+          <div class="absolute bottom-10 -left-16 w-40 h-40 rounded-full border-[14px] border-[#38bdf8]/30"></div>
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative grid lg:grid-cols-2 gap-12 items-center">
+            <div class="reveal space-y-5">
+              <span class="inline-block px-4 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide">LACAK BANTUAN</span>
+              <h2 class="text-3xl sm:text-5xl font-semibold leading-tight">Bantuanmu lagi di mana? <span class="text-[#38bdf8]">Cek sekarang.</span></h2>
+              <p class="text-white/80 max-w-lg">Masukkan nomor resi dan lihat perjalanan donasi barangmu secara langsung — dari diterima, disortir, dikirim, sampai tiba.</p>
+              <div class="flex gap-2 max-w-md bg-white rounded-full p-1.5">
+                <div class="relative flex-1"><i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                  <input type="text" id="home-tracking-input" placeholder="Contoh: AWP-LOG-8821" value="AWP-LOG-8821" aria-label="Nomor resi" class="w-full pl-10 pr-3 py-3 bg-transparent text-sm font-mono font-bold text-slate-800 focus:outline-none" />
                 </div>
-                <h3 class="font-bold text-slate-900 text-lg">Manajemen Logistik & Sortir</h3>
-                <p class="text-xs text-slate-500 leading-relaxed">Setiap barang fisik (sembako, pakaian, buku) dicatat ke dalam modul gudang terintegrasi, disortir berdasarkan kualitas kelayakan, dan dikemas rapi sebelum dikirim.</p>
-              </div>
-
-              <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
-                <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
-                  <i data-lucide="file-check-2" class="w-6 h-6"></i>
-                </div>
-                <h3 class="font-bold text-slate-900 text-lg">Akuntabilitas & Audit Publik</h3>
-                <p class="text-xs text-slate-500 leading-relaxed">Laporan keuangan dan rekapitulasi penyaluran bantuan disajikan secara terbuka melalui dasbor analitik real-time yang dapat diakses oleh publik dan para donatur.</p>
+                <button onclick="document.getElementById('tracking-input').value = document.getElementById('home-tracking-input').value; navigateTo('section-tracking'); executeTrackingSearch();" class="btn-sun px-6 text-sm shrink-0">Lacak</button>
               </div>
             </div>
+            <div class="reveal bg-white text-slate-800 rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-5">
+              <div class="flex items-center justify-between">
+                <div><p class="text-xs text-slate-500">Resi</p><p class="font-mono font-bold text-sky-700">AWP-LOG-8821</p></div>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Dalam Pengiriman</span>
+              </div>
+              <div class="flex items-center justify-between text-center text-[11px] font-semibold">
+                <div><div class="w-9 h-9 mx-auto rounded-full bg-emerald-500 text-white flex items-center justify-center">✓</div><span class="block mt-1">Diterima</span></div>
+                <div class="h-1 flex-1 bg-emerald-500 -mt-5 mx-1 rounded"></div>
+                <div><div class="w-9 h-9 mx-auto rounded-full bg-emerald-500 text-white flex items-center justify-center">✓</div><span class="block mt-1">Sortir</span></div>
+                <div class="h-1 flex-1 bg-gradient-to-r from-emerald-500 to-slate-200 -mt-5 mx-1 rounded"></div>
+                <div><div class="w-9 h-9 mx-auto rounded-full bg-[#ffc933] text-[#141e7a] flex items-center justify-center ring-4 ring-amber-100 bob"><i data-lucide="truck" class="w-4 h-4"></i></div><span class="block mt-1 text-amber-700">Dikirim</span></div>
+                <div class="h-1 flex-1 bg-slate-200 -mt-5 mx-1 rounded"></div>
+                <div><div class="w-9 h-9 mx-auto rounded-full bg-slate-200 text-slate-400 flex items-center justify-center">4</div><span class="block mt-1 text-slate-400">Tiba</span></div>
+              </div>
+              <div class="flex gap-3 p-4 rounded-2xl bg-sky-50 text-sm"><i data-lucide="map-pin" class="w-5 h-5 text-sky-600 shrink-0 mt-0.5"></i><p><strong>Armada Rescue #AWP-02</strong> melintas Jalur Pantura menuju Posko Pengungsian Balai Desa. ETA 45 menit.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CERITA / GALERI -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20" id="cerita">
+          <div class="reveal text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block px-4 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold tracking-wide">CERITA DARI LAPANGAN</span>
+            <h2 class="text-3xl sm:text-5xl font-semibold text-slate-900 mt-4">Senyum yang kita tumbuhkan bersama</h2>
+          </div>
+          <div class="gallery grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] sm:auto-rows-[190px] gap-3 sm:gap-4">
+            <figure class="reveal col-span-2 row-span-2"><img src="img/hug.jpg" alt="Relawan memeluk ibu lansia" loading="lazy"><figcaption>Keluarga disabilitas intelektual & fisik</figcaption></figure>
+            <figure class="reveal"><img src="img/orphan2.jpg" alt="Anak-anak panti menerima bingkisan" loading="lazy"><figcaption>Panti Asuhan Salatiga</figcaption></figure>
+            <figure class="reveal"><img src="img/waste2.jpg" alt="Anak keluarga pemulung tersenyum" loading="lazy"><figcaption>Keluarga pemulung</figcaption></figure>
+            <figure class="reveal"><img src="img/elderly1.jpg" alt="Relawan dan lansia" loading="lazy"><figcaption>Pendampingan lansia</figcaption></figure>
+            <figure class="reveal"><img src="img/street2.jpg" alt="Bantuan jalanan" loading="lazy"><figcaption>Bantuan jalanan</figcaption></figure>
+            <figure class="reveal"><img src="img/family1.jpg" alt="Kunjungan keluarga" loading="lazy"><figcaption>Kunjungan keluarga</figcaption></figure>
+            <figure class="reveal"><img src="img/waste1.jpg" alt="Relawan bersama warga" loading="lazy"><figcaption>Bantuan sembako</figcaption></figure>
+            <figure class="reveal col-span-2"><img src="img/orphan1.jpg" alt="Relawan bersama anak panti" loading="lazy"><figcaption>Bersama anak-anak shelter</figcaption></figure>
+          </div>
+        </div>
+
+        <!-- TENTANG / VISI MISI -->
+        <div class="bg-[#2236b0] text-white py-20 relative overflow-hidden" id="tentang">
+          <div class="absolute -bottom-20 -right-10 w-80 h-80 rounded-full bg-[#38bdf8]/20"></div>
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative grid lg:grid-cols-2 gap-12 items-center">
+            <div class="reveal">
+              <div class="rounded-[32px] overflow-hidden border-4 border-white/20 rotate-[-2deg] shadow-2xl"><img src="img/founders.jpg" alt="Ari & Tabita, pendiri Awan Putih Foundation" class="w-full h-auto" loading="lazy"></div>
+              <p class="text-sm text-white/70 mt-4 text-center">Ari & Tabita — pendiri Awan Putih Foundation</p>
+            </div>
+            <div class="reveal space-y-6">
+              <span class="inline-block px-4 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide">TENTANG KAMI</span>
+              <h2 class="text-3xl sm:text-5xl font-semibold leading-tight">Lahir dari panggilan hati untuk melayani.</h2>
+              <p class="text-white/85">Awan Putih Foundation (Yayasan Awan Putih Peduli) adalah yayasan sosial resmi berbadan hukum, SK Kemenkumham RI No. AHU-0008202.AH.01.04 Tahun 2026, yang berfokus pada layanan sosial dan kemanusiaan.</p>
+              <blockquote class="border-l-4 border-[#ffc933] pl-4 italic text-white/90">“Menjadi perpanjangan tangan kasih Tuhan untuk memberkati dan memulihkan kehidupan orang-orang miskin di Indonesia.”</blockquote>
+              <div class="grid sm:grid-cols-3 gap-3 pt-2">
+                <div class="rounded-2xl bg-white/10 p-4"><i data-lucide="scale" class="w-6 h-6 text-[#38bdf8] mb-2"></i><p class="font-semibold">Integritas</p><p class="text-xs text-white/70">Jujur & transparan</p></div>
+                <div class="rounded-2xl bg-white/10 p-4"><i data-lucide="heart" class="w-6 h-6 text-[#ffc933] mb-2"></i><p class="font-semibold">Kasih</p><p class="text-xs text-white/70">Peka pada sesama</p></div>
+                <div class="rounded-2xl bg-white/10 p-4"><i data-lucide="hand-heart" class="w-6 h-6 text-[#38bdf8] mb-2"></i><p class="font-semibold">Pelayanan</p><p class="text-xs text-white/70">Tulus tanpa pamrih</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KEUNGGULAN SISTEM -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div class="reveal text-center max-w-2xl mx-auto mb-12">
+            <span class="inline-block px-4 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold tracking-wide">KENAPA PERCAYA KAMI</span>
+            <h2 class="text-3xl sm:text-5xl font-semibold text-slate-900 mt-4">Standar baru transparansi donasi</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="tile reveal"><div class="ico wiggle bg-sky-100 text-sky-600 mb-5"><i data-lucide="zap" class="w-7 h-7"></i></div><h3 class="font-display text-xl font-semibold">Verifikasi instan</h3><p class="text-sm text-slate-500 mt-2">Pembayaran terverifikasi otomatis lewat webhook bank dan e-wallet dalam hitungan detik.</p></div>
+            <div class="tile reveal" style="transition-delay:.08s"><div class="ico wiggle bg-emerald-100 text-emerald-600 mb-5"><i data-lucide="boxes" class="w-7 h-7"></i></div><h3 class="font-display text-xl font-semibold">Logistik tercatat rapi</h3><p class="text-sm text-slate-500 mt-2">Setiap barang dicatat di modul gudang terintegrasi, disortir, lalu disalurkan sesuai kebutuhan.</p></div>
+            <div class="tile reveal" style="transition-delay:.16s"><div class="ico wiggle bg-indigo-100 text-indigo-600 mb-5"><i data-lucide="file-check-2" class="w-7 h-7"></i></div><h3 class="font-display text-xl font-semibold">Audit terbuka</h3><p class="text-sm text-slate-500 mt-2">Laporan keuangan dan penyaluran tersaji di dasbor publik yang bisa diperiksa siapa saja.</p></div>
           </div>
         </div>
       </section>
@@ -886,24 +723,18 @@
     </main>
 
     <!-- ==================== FOOTER ==================== -->
-    <footer class="bg-slate-900 text-white pt-16 pb-12 border-t border-slate-800">
+    <footer class="bg-[#0e1458] text-white pt-16 pb-12 border-t border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
           <!-- Brand Info -->
           <div class="lg:col-span-5 space-y-4">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-2xl bg-gradient-brand flex items-center justify-center text-white shadow-md shadow-sky-500/20">
-                <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="currentColor" fill-opacity="0.25" />
-                  <path d="M12 12.8c-.6-.7-1.6-.8-2.2-.2-.6.6-.6 1.6 0 2.2l2.2 2.2 2.2-2.2c.6-.6.6-1.6 0-2.2-.6-.6-1.6-.5-2.2.2Z" fill="white" stroke="white" stroke-width="1" />
-                </svg>
-              </div>
-              <span class="text-xl font-extrabold tracking-tight">Awan Putih Foundation</span>
+              <img src="img/logo-white.png" alt="Awan Putih Foundation" class="h-12 w-auto" />
             </div>
             <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
               Platform Informasi & Manajemen Donasi Terpadu berbasis web. Mewujudkan penghimpunan dana dan distribusi logistik sembako yang transparan, akuntabel, dan berdampak nyata bagi masyarakat.
             </p>
-            <div class="text-[11px] text-slate-500">Kantor Yayasan: Jl. Ahmad Yani No. 45, Ungaran, Kabupaten Semarang, Jawa Tengah.</div>
+            <div class="text-[11px] text-slate-500">Kantor Yayasan: Jl. S. Parman No. 21, Genuk Barat, Kabupaten Semarang · WhatsApp +62 811-2911-181 · Instagram @awanputihfoundation</div>
           </div>
 
           <!-- Quick Links -->
