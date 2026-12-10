@@ -170,7 +170,7 @@ function formatRupiah(number) {
 
 // Switch Active Section (SPA Navigation)
 function navigateTo(sectionId) {
-  const sections = ['section-home', 'section-campaigns', 'section-in-kind', 'section-tracking', 'section-transparency', 'section-admin'];
+  const sections = ['section-home', 'section-campaigns', 'section-in-kind', 'section-tracking', 'section-transparency', 'section-admin', 'section-about'];
   sections.forEach((id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -197,6 +197,9 @@ function navigateTo(sectionId) {
 
   setTimeout(observeReveals, 50);
   setTimeout(() => { if (window.lucide) lucide.createIcons(); }, 60);
+
+  if (sectionId === 'section-admin' && typeof Admin !== 'undefined') Admin.enter();
+  if (typeof applySiteSettings === 'function') applySiteSettings();
 
   // Render chart if navigating to transparency
   if (sectionId === 'section-transparency') {
@@ -238,7 +241,8 @@ function renderCampaigns(filterCategory = 'Semua') {
     btn.className = `filter-btn px-5 py-2.5 rounded-full text-sm border-2 transition-all ${isActive ? 'font-semibold ' + activeStyle : 'font-medium ' + inactiveStyle}`;
   });
 
-  const filtered = filterCategory === 'Semua' ? AppData.campaigns : AppData.campaigns.filter((c) => c.category.toLowerCase() === filterCategory.toLowerCase());
+  const live = AppData.campaigns.filter((c) => c.active !== false);
+  const filtered = filterCategory === 'Semua' ? live : live.filter((c) => c.category.toLowerCase() === filterCategory.toLowerCase());
 
   const generateCardHtml = (c) => {
     const percentage = Math.min(100, Math.round((c.collected / c.target) * 100));
@@ -278,7 +282,7 @@ function renderCampaigns(filterCategory = 'Semua') {
     container.innerHTML = filtered.map(generateCardHtml).join('');
   }
   if (homeContainer) {
-    homeContainer.innerHTML = AppData.campaigns.slice(0, 3).map(generateCardHtml).join('');
+    homeContainer.innerHTML = AppData.campaigns.filter((c) => c.active !== false).slice(0, 3).map(generateCardHtml).join('');
   }
 
   // Refresh icons
@@ -412,26 +416,13 @@ function proceedToPayment() {
 function executePaymentSimulation() {
   const isAnon = document.getElementById('donor-anon-check')?.checked;
   const donorName = isAnon ? 'Hamba Allah' : document.getElementById('donor-name-input')?.value.trim() || 'Donatur Baik';
-  const trxId = 'AWP-PAY-' + Math.floor(100000 + Math.random() * 900000);
   const now = new Date();
   const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
 
-  // Update Campaign Data
-  currentSelectedCampaign.collected += currentDonationAmount;
-  currentSelectedCampaign.donorsCount += 1;
-  AppData.stats.totalDana += currentDonationAmount;
-  AppData.stats.totalDonatur += 1;
-
-  // Add to transactions log
-  AppData.transactions.unshift({
-    id: trxId,
-    name: donorName,
-    campaign: currentSelectedCampaign.title,
-    amount: currentDonationAmount,
-    method: currentPaymentMethod,
-    status: 'Berhasil',
-    time: 'Baru saja',
-  });
+  // Simpan ke data store bersama (muncul di portal admin: donasi, kas, laporan)
+  const donorContact = document.getElementById('donor-phone-input')?.value.trim() || document.getElementById('donor-email-input')?.value.trim() || '';
+  const trx = Store.addDonation({ name: donorName, contact: isAnon ? '' : donorContact, campaign: currentSelectedCampaign, amount: currentDonationAmount, method: currentPaymentMethod, status: 'Berhasil' });
+  const trxId = trx.id;
 
   // Re-render
   renderCampaigns();
@@ -526,6 +517,8 @@ function submitInKindDonation(e) {
   };
 
   AppData.stats.totalPaketBarang += 1;
+  Object.assign(AppData.trackings[token], { createdTs: Date.now(), phone: donorPhone, assignee: '' });
+  Store.save();
   updateHomeStats();
   renderAdminInKindTable();
 
@@ -624,19 +617,31 @@ function initTransparencyChart() {
     transparencyChartInstance.destroy();
   }
 
+  const outBy = {};
+  const okLedger = Store.get().ledger.filter((l) => l.status === 'Disetujui');
+  okLedger.filter((l) => l.type === 'out').forEach((l) => (outBy[l.category] = (outBy[l.category] || 0) + l.amount));
+  const chartLabels = Object.keys(outBy).length ? Object.keys(outBy) : ['Belum ada data'];
+  const chartData = Object.keys(outBy).length ? Object.values(outBy) : [1];
+  const totIn = okLedger.filter((l) => l.type === 'in').reduce((s, l) => s + l.amount, 0);
+  const totOut = okLedger.filter((l) => l.type === 'out').reduce((s, l) => s + l.amount, 0);
+  const effEl = document.getElementById('trans-eff');
+  if (effEl && totIn > 0) effEl.textContent = Math.round((totOut / totIn) * 100) + '% dana terhimpun telah disalurkan';
+
   transparencyChartInstance = new Chart(canvas, {
     type: 'doughnut',
     data: {
-      labels: ['Bantuan Langsung (Pangan/Sembako)', 'Beasiswa & Sarana Pendidikan', 'Layanan Medis & Kesehatan', 'Infrastruktur Air Bersih', 'Operasional & Logistik'],
+      labels: chartLabels,
       datasets: [
         {
-          data: [42, 25, 15, 12, 6],
+          data: chartData,
           backgroundColor: [
             '#0284c7', // Sky
             '#3b82f6', // Blue
             '#10b981', // Emerald
             '#f59e0b', // Amber
             '#64748b', // Slate
+            '#8b5cf6',
+            '#ec4899',
           ],
           borderWidth: 2,
           borderColor: '#ffffff',
@@ -651,7 +656,7 @@ function initTransparencyChart() {
           position: 'bottom',
           labels: {
             boxWidth: 12,
-            font: { family: 'Plus Jakarta Sans', size: 11 },
+            font: { family: 'Poppins', size: 11 },
           },
         },
       },
@@ -830,7 +835,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Copy bank account number (How-to-help card)
 function copyRekening(card) {
-  const num = '032701566566564';
+  const num = (typeof Store !== 'undefined' ? Store.get().settings.bankNumber : '032701566566564');
   const hint = card.querySelector('[data-copy-hint]');
   const done = () => { if (hint) { hint.textContent = 'Nomor rekening tersalin ✓'; setTimeout(() => (hint.textContent = 'Klik untuk menyalin nomor'), 2500); } };
   if (navigator.clipboard) navigator.clipboard.writeText(num).then(done).catch(done); else done();

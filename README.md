@@ -69,12 +69,32 @@ Platform ini hadir sebagai solusi terpadu **End-to-End**:
 - Tabel *Live Handover Ledger* riwayat serah terima logistik dan dana ke komunitas.
 - Fitur simulasi unduh laporan pertanggungjawaban publik (PDF).
 
-### 5. Dasbor Manajemen Yayasan (Backoffice)
-- **Role-Based Access Control Preview:** Simulasi hak akses untuk *Super Admin*, *Staf Gudang & Logistik*, dan *Manajer Keuangan*.
-- **Manajemen Donasi Finansial:** Verifikasi mutasi, konfirmasi pembayaran manual, dan filter status.
-- **Manajemen Mutasi Gudang & Resi:** Staf logistik dapat mengubah progres tahapan resi barang dari *Diterima* hingga *Selesai Diserahkan*.
-- **Tambah Kampanye Baru:** Formulir penambahan program donasi dengan target anggaran dan tanggal penutupan.
-- **Ekspor Laporan:** Ekspor data donasi ke dalam format spreadsheet CSV/Excel.
+### 5. Halaman Tentang Kami
+Profil yayasan, pendiri, visi & misi, nilai, filosofi logo, struktur organisasi, legalitas, program unggulan, dokumentasi kegiatan, dan kontak. Teks kontak/rekening pada halaman ini ikut berubah saat diubah dari portal admin.
+
+### 6. Portal Admin (Backoffice)
+Buka menu **Admin** → situs menampilkan layar *Setup* (pertama kali) lalu layar *Login*.
+
+| Modul | Fungsi |
+| :--- | :--- |
+| **Dasbor** | Saldo kas, pemasukan/pengeluaran bulan ini, grafik arus kas 6 bulan, pengeluaran per kategori, daftar "perlu tindakan", aktivitas terbaru |
+| **Donasi** | Donasi dana (verifikasi / tolak, input manual tunai & transfer, kuitansi cetak, filter & CSV) dan donasi barang |
+| **Donatur** | Rekap donatur otomatis dari transaksi, ekspor CSV |
+| **Keuangan** | Buku kas, alur persetujuan pengeluaran, pembatalan (void) dengan alasan, anggaran per kategori, ekspor CSV |
+| **Pelacakan Donasi** | Buat resi, naikkan tahap + catatan petugas, PIC & tujuan distribusi; langsung tampil di halaman publik "Lacak Bantuan" |
+| **Penyaluran & Penerima** | Data penerima manfaat, riwayat penyaluran, opsi mencatat pengeluaran ke buku kas |
+| **Program / Kampanye** | Tambah/ubah/arsipkan kampanye yang tampil di situs publik |
+| **Pelaporan** | Laporan arus kas, donasi dana, penyaluran, donasi barang, rekap per program; periode bebas; cetak/PDF & CSV |
+| **Kelola Website** | Teks hero, kontak, rekening, alamat, bilah pengumuman, dan "Kabar Terbaru" tanpa menyentuh kode |
+| **Staf & Akses** | Tambah staf (kata sandi sementara), ubah peran, nonaktifkan, reset sandi, buka kunci |
+| **Log Audit** | Jejak login, perubahan data & akses, ekspor CSV |
+| **Sistem & Cadangan** | Unduh / pulihkan cadangan JSON, atur ulang data contoh |
+
+**Peran (RBAC):** Super Admin (akses penuh), Bendahara (donasi, donatur, keuangan, laporan), Logistik (pelacakan, penyaluran), Konten (program, website, laporan), Staf (pelacakan, penyaluran, ajukan pengeluaran).
+
+**Keamanan yang diterapkan:** tidak ada akun/kata sandi bawaan (akun Super Admin dibuat di layar Setup); kata sandi di-hash PBKDF2-SHA256 (150.000 iterasi, salt per pengguna) dengan kebijakan ≥10 karakter + huruf besar/kecil/angka/simbol; kunci 5 menit setelah 5 kali gagal login (termasuk username yang tidak ada); sesi berakhir setelah 15 menit tidak aktif atau 8 jam; kata sandi sementara wajib diganti saat login pertama; semua aksi sensitif dicek hak aksesnya dan dicatat di log audit; seluruh data pengguna di-escape sebelum ditampilkan; ekspor CSV memakai penangkal *formula injection*.
+
+> ⚠️ **Batasan penting (prototipe):** autentikasi dan data berjalan di browser (`localStorage`/`sessionStorage`), bukan di server. Siapa pun yang menguasai browser/perangkat dapat membaca atau mengubah data, dan pemeriksaan hak akses dapat dilewati lewat DevTools. Berkas cadangan memuat hash kata sandi staf — simpan di tempat aman. Untuk operasional sungguhan, pindahkan autentikasi, database, dan otorisasi ke backend (HTTPS + API), lalu ganti isi `js/store.js` dan `js/auth.js` dengan panggilan API (antarmuka `Store.*` / `Auth.*` sengaja dipertahankan).
 
 ---
 
@@ -124,7 +144,12 @@ awan-putih/
 │   └── style.css           # Styling kustom, animasi smooth, glassmorphism
 │
 ├── js/
-│   └── app.js              # State management, tracking engine, modal payment, admin logic
+│   ├── app.js              # Situs publik: kampanye, checkout donasi, pelacakan
+│   ├── store.js            # Lapisan data bersama (localStorage; ganti dengan API)
+│   ├── auth.js             # Login, hash PBKDF2, sesi, peran & hak akses
+│   ├── admin-core.js       # Kerangka portal admin, dasbor, donasi, donatur, keuangan
+│   ├── admin-modules.js    # Pelacakan, penyaluran, program, laporan, website, staf, audit, sistem
+│   └── site.js             # Menerapkan pengaturan situs (dari admin) ke halaman publik
 │
 └── assets/                 # Direktori aset gambar, logo, dan dokumen pendukung
 ```

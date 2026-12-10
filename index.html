@@ -53,11 +53,12 @@
 
         <div class="pointer-events-auto flex items-center gap-2">
           <nav class="hidden lg:flex items-center gap-1 p-1.5 bg-white rounded-2xl" aria-label="Navigasi utama">
-            <button onclick="navigateTo('section-home')" data-target="section-home" class="nav-link whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold text-sky-600 bg-sky-50 transition-all">Beranda</button>
-            <button onclick="navigateTo('section-campaigns')" data-target="section-campaigns" class="nav-link whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 transition-all">Program Donasi</button>
-            <button onclick="navigateTo('section-in-kind')" data-target="section-in-kind" class="nav-link whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 transition-all">Donasi Barang</button>
-            <button onclick="navigateTo('section-tracking')" data-target="section-tracking" class="nav-link whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 transition-all">Lacak Bantuan</button>
-            <button onclick="navigateTo('section-transparency')" data-target="section-transparency" class="nav-link whitespace-nowrap px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 transition-all">Transparansi</button>
+            <button onclick="navigateTo('section-home')" data-target="section-home" class="nav-link whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-sm font-semibold text-sky-600 bg-sky-50 transition-all">Beranda</button>
+            <button onclick="navigateTo('section-about')" data-target="section-about" class="nav-link whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 transition-all">Tentang</button>
+            <button onclick="navigateTo('section-campaigns')" data-target="section-campaigns" class="nav-link whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 transition-all">Program Donasi</button>
+            <button onclick="navigateTo('section-in-kind')" data-target="section-in-kind" class="nav-link whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 transition-all">Donasi Barang</button>
+            <button onclick="navigateTo('section-tracking')" data-target="section-tracking" class="nav-link whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 transition-all">Lacak Bantuan</button>
+            <button onclick="navigateTo('section-transparency')" data-target="section-transparency" class="nav-link whitespace-nowrap px-3 xl:px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-sky-50 transition-all">Transparansi</button>
             <button onclick="navigateTo('section-admin')" data-target="section-admin" class="nav-link whitespace-nowrap px-3 py-2 rounded-xl text-sm font-medium text-slate-500 hover:bg-sky-50 transition-all" aria-label="Dasbor Pengelola"><i data-lucide="shield-check" class="w-4 h-4"></i></button>
           </nav>
           <button onclick="openDonationModal()" class="btn-sun hidden sm:inline-flex items-center gap-2 px-6 py-3.5 text-sm">
@@ -72,6 +73,7 @@
 
       <div id="mobile-nav-drawer" class="hidden lg:hidden pointer-events-auto mt-2 ml-auto max-w-sm bg-white rounded-3xl p-3 space-y-1">
         <button onclick="navigateTo('section-home');toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-2xl text-base font-semibold text-sky-600 hover:bg-sky-50 flex items-center gap-3"><i data-lucide="home" class="w-5 h-5"></i><span>Beranda</span></button>
+        <button onclick="navigateTo('section-about');toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:bg-sky-50 flex items-center gap-3"><i data-lucide="info" class="w-5 h-5 text-sky-500"></i><span>Tentang Kami</span></button>
         <button onclick="navigateTo('section-campaigns');toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:bg-sky-50 flex items-center gap-3"><i data-lucide="layers" class="w-5 h-5 text-sky-500"></i><span>Program Donasi</span></button>
         <button onclick="navigateTo('section-in-kind');toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:bg-sky-50 flex items-center gap-3"><i data-lucide="package" class="w-5 h-5 text-sky-500"></i><span>Donasi Barang</span></button>
         <button onclick="navigateTo('section-tracking');toggleMobileMenu(true);" class="w-full text-left px-4 py-3 rounded-2xl text-base font-medium text-slate-700 hover:bg-sky-50 flex items-center gap-3"><i data-lucide="map-pin" class="w-5 h-5 text-sky-500"></i><span>Lacak Bantuan</span></button>
@@ -95,12 +97,12 @@
           <div class="hero2-bg" style="background-image:url('img/hug.jpg')" role="img" aria-label="Relawan memeluk seorang ibu lansia"></div>
           <div class="hero2-shade"></div>
           <h1 class="hero2-title font-display">
-            <span>Jadilah</span>
-            <span>perpanjangan</span>
-            <span>tangan kasih</span>
+            <span data-site="heroLine1">Jadilah</span>
+            <span data-site="heroLine2">perpanjangan</span>
+            <span data-site="heroLine3">tangan kasih</span>
           </h1>
           <div class="hero2-card">
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">Sejak 2026, Awan Putih Foundation (Yayasan Awan Putih Peduli) membantu keluarga prasejahtera di Kabupaten Semarang — dari anak panti, lansia, hingga keluarga pemulung.</p>
+            <p data-site="heroIntro" class="text-sm sm:text-base text-slate-700 leading-relaxed">Sejak 2026, Awan Putih Foundation (Yayasan Awan Putih Peduli) membantu keluarga prasejahtera di Kabupaten Semarang — dari anak panti, lansia, hingga keluarga pemulung.</p>
             <div class="flex flex-wrap gap-2 mt-4">
               <button onclick="navigateTo('section-campaigns')" class="btn-sun px-6 py-3 text-sm inline-flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 fill-current"></i>Donasi sekarang</button>
               <button onclick="navigateTo('section-tracking')" class="px-6 py-3 text-sm font-semibold rounded-full bg-[#141e7a] text-white hover:bg-sky-600 transition">Lacak bantuan</button>
@@ -160,10 +162,10 @@
             <img src="img/waste1.jpg" alt="" loading="lazy"><div class="p-5"><h3 class="font-display uppercase text-xl">Donasi barang</h3><p class="text-sm text-slate-600 mt-2">Pakaian, makanan, dan kebutuhan pokok layak pakai diterima dengan hangat.</p><span class="help-arrow"><i data-lucide="arrow-up-right" class="w-5 h-5"></i></span></div>
           </article>
           <article class="help-card reveal" onclick="copyRekening(this)" tabindex="0" role="button" onkeydown="if(event.key==='Enter')copyRekening(this)">
-            <img src="img/street2.jpg" alt="" loading="lazy"><div class="p-5"><h3 class="font-display uppercase text-xl">Transfer bank</h3><p class="text-sm text-slate-600 mt-2">BRI <strong>032701566566564</strong><br>a.n. Yayasan Awan Putih Peduli</p><p class="text-xs font-semibold text-sky-600 mt-2" data-copy-hint>Klik untuk menyalin nomor</p><span class="help-arrow"><i data-lucide="copy" class="w-5 h-5"></i></span></div>
+            <img src="img/street2.jpg" alt="" loading="lazy"><div class="p-5"><h3 class="font-display uppercase text-xl">Transfer bank</h3><p class="text-sm text-slate-600 mt-2"><span data-site="bankName">BRI</span> <strong data-site="bankNumber">032701566566564</strong><br>a.n. <span data-site="bankHolder">Yayasan Awan Putih Peduli</span></p><p class="text-xs font-semibold text-sky-600 mt-2" data-copy-hint>Klik untuk menyalin nomor</p><span class="help-arrow"><i data-lucide="copy" class="w-5 h-5"></i></span></div>
           </article>
           <article class="help-card reveal" tabindex="0">
-            <img src="img/elderly2.jpg" alt="" loading="lazy"><div class="p-5"><h3 class="font-display uppercase text-xl">Datang langsung</h3><p class="text-sm text-slate-600 mt-2">Jl. S. Parman No. 21, Genuk Barat, Kabupaten Semarang.</p><span class="help-arrow"><i data-lucide="map-pin" class="w-5 h-5"></i></span></div>
+            <img src="img/elderly2.jpg" alt="" loading="lazy"><div class="p-5"><h3 class="font-display uppercase text-xl">Datang langsung</h3><p data-site="address" class="text-sm text-slate-600 mt-2">Jl. S. Parman No. 21, Genuk Barat, Kabupaten Semarang</p><span class="help-arrow"><i data-lucide="map-pin" class="w-5 h-5"></i></span></div>
           </article>
           <article class="help-card reveal" onclick="navigateTo('section-tracking')" tabindex="0" role="button" onkeydown="if(event.key==='Enter')navigateTo('section-tracking')">
             <img src="img/family2.jpg" alt="" loading="lazy"><div class="p-5"><h3 class="font-display uppercase text-xl">Lacak bantuan</h3><p class="text-sm text-slate-600 mt-2">Pantau perjalanan donasi barangmu dengan nomor resi.</p><span class="help-arrow"><i data-lucide="arrow-up-right" class="w-5 h-5"></i></span></div>
@@ -245,6 +247,12 @@
           <article class="news-card md:col-span-2 reveal"><div class="grid grid-cols-2 gap-1"><img src="img/elderly1.jpg" alt="" loading="lazy"><img src="img/elderly2.jpg" alt="" loading="lazy"></div><div class="p-6"><span class="news-tag">Lansia</span><h3 class="font-display uppercase text-xl mt-3 text-[#141e7a]">Pendampingan lansia</h3><p class="text-sm text-slate-600 mt-2">Bantuan dan kebersamaan bagi lansia yang hidup sendiri.</p></div></article>
         </div>
 
+        <!-- KABAR TERBARU (dikelola dari portal admin) -->
+        <div id="home-posts-wrap" class="hidden">
+          <div class="pt-14 pb-4 px-2 sm:px-6"><h2 class="font-display uppercase text-3xl sm:text-5xl text-[#141e7a]">Kabar terbaru</h2></div>
+          <div id="home-posts-grid" class="grid md:grid-cols-3 gap-2"></div>
+        </div>
+
         <!-- TENTANG -->
         <div class="grid lg:grid-cols-2 gap-2 mt-2" id="tentang">
           <figure class="story-photo reveal"><img src="img/founders.jpg" alt="Ari & Tabita, pendiri Awan Putih Foundation" loading="lazy"></figure>
@@ -276,8 +284,130 @@
           <div class="grid lg:grid-cols-2 gap-8 items-center">
             <h2 class="font-display uppercase text-4xl sm:text-6xl leading-[1.02] text-[#141e7a] reveal">Tetap terhubung dengan kami</h2>
             <div class="flex flex-col sm:flex-row gap-3 reveal">
-              <a href="https://wa.me/628112911181" target="_blank" rel="noopener" class="flex-1 flex items-center gap-3 bg-white rounded-2xl p-5 hover:-translate-y-1 transition"><i data-lucide="phone" class="w-6 h-6 text-sky-600"></i><span><span class="block text-xs text-slate-500">WhatsApp</span><span class="font-semibold">+62 811-2911-181</span></span></a>
-              <a href="https://www.instagram.com/awanputihfoundation" target="_blank" rel="noopener" class="flex-1 flex items-center gap-3 bg-white rounded-2xl p-5 hover:-translate-y-1 transition"><i data-lucide="at-sign" class="w-6 h-6 text-sky-600"></i><span><span class="block text-xs text-slate-500">Instagram</span><span class="font-semibold">@awanputihfoundation</span></span></a>
+              <a data-site-wa href="https://wa.me/628112911181" target="_blank" rel="noopener" class="flex-1 flex items-center gap-3 bg-white rounded-2xl p-5 hover:-translate-y-1 transition"><i data-lucide="phone" class="w-6 h-6 text-sky-600"></i><span><span class="block text-xs text-slate-500">WhatsApp</span><span class="font-semibold" data-site="whatsapp">+62 811-2911-181</span></span></a>
+              <a data-site-ig href="https://www.instagram.com/awanputihfoundation" target="_blank" rel="noopener" class="flex-1 flex items-center gap-3 bg-white rounded-2xl p-5 hover:-translate-y-1 transition"><i data-lucide="at-sign" class="w-6 h-6 text-sky-600"></i><span><span class="block text-xs text-slate-500">Instagram</span><span class="font-semibold">@<span data-site="instagram">awanputihfoundation</span></span></span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <!-- SECTION: TENTANG KAMI -->
+      <section id="section-about" class="hidden transition-opacity duration-300 p-2 space-y-2">
+        <div class="block-blue !pt-36 sm:!pt-44 !pb-20 text-center">
+          <span class="inline-block px-4 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wide">TENTANG KAMI</span>
+          <h1 class="font-display uppercase text-5xl sm:text-7xl lg:text-8xl leading-[.95] mt-5 max-w-5xl mx-auto">Perpanjangan tangan kasih untuk sesama</h1>
+          <p class="mt-6 text-white/90 text-lg max-w-2xl mx-auto">Awan Putih Foundation (Yayasan Awan Putih Peduli) adalah yayasan sosial berbadan hukum di Kabupaten Semarang yang melayani keluarga prasejahtera dengan integritas dan transparansi.</p>
+        </div>
+
+        <!-- Profil -->
+        <div class="grid lg:grid-cols-2 gap-2">
+          <figure class="story-photo"><img src="img/founders.jpg" alt="Ari & Tabita bersama keluarga" loading="lazy"></figure>
+          <div class="story-tile bg-white text-[#141e7a]">
+            <h2 class="font-display uppercase text-3xl sm:text-5xl leading-[1.05]">Lahir dari panggilan hati</h2>
+            <p class="mt-4 text-slate-700">Awan Putih Foundation lahir dari panggilan hati pasangan <strong>Ari &amp; Tabita</strong> untuk melayani dan menjangkau lebih banyak orang yang hidup dalam kemiskinan, khususnya mereka yang berada di bawah garis kemiskinan.</p>
+            <div class="grid grid-cols-2 gap-2 mt-6">
+              <div class="rounded-2xl bg-[#eef1ff] p-4"><p class="text-[11px] font-bold text-sky-500 tracking-wide">BERDIRI</p><p class="font-display text-2xl mt-1">2026</p></div>
+              <div class="rounded-2xl bg-[#eef1ff] p-4"><p class="text-[11px] font-bold text-sky-500 tracking-wide">PENDIRI</p><p class="font-display text-2xl mt-1">Ari &amp; Tabita</p></div>
+              <div class="rounded-2xl bg-[#eef1ff] p-4"><p class="text-[11px] font-bold text-sky-500 tracking-wide">STATUS HUKUM</p><p class="font-semibold mt-1 text-sm">Badan hukum resmi terdaftar</p></div>
+              <div class="rounded-2xl bg-[#eef1ff] p-4"><p class="text-[11px] font-bold text-sky-500 tracking-wide">FOKUS</p><p class="font-semibold mt-1 text-sm">Sosial &amp; kemanusiaan</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visi misi -->
+        <div class="block-navy">
+          <div class="grid lg:grid-cols-5 gap-8">
+            <div class="lg:col-span-2">
+              <p class="text-[#38bdf8] font-bold text-sm tracking-wide">VISI</p>
+              <p class="font-display text-3xl sm:text-4xl leading-tight mt-3">Menjadi perpanjangan tangan kasih Tuhan untuk memberkati dan memulihkan kehidupan orang-orang miskin di Indonesia.</p>
+            </div>
+            <div class="lg:col-span-3">
+              <p class="text-[#38bdf8] font-bold text-sm tracking-wide mb-3">MISI</p>
+              <ol class="space-y-2">
+                <li class="flex gap-4 rounded-2xl bg-white/10 p-4"><span class="font-display text-2xl text-[#ffc933]">01</span><span>Menyalurkan bantuan untuk memenuhi kebutuhan dasar kaum miskin dan rentan.</span></li>
+                <li class="flex gap-4 rounded-2xl bg-white/10 p-4"><span class="font-display text-2xl text-[#ffc933]">02</span><span>Mengadakan pelatihan dan program penguatan kapasitas bagi masyarakat.</span></li>
+                <li class="flex gap-4 rounded-2xl bg-white/10 p-4"><span class="font-display text-2xl text-[#ffc933]">03</span><span>Mengelola seluruh donasi dengan integritas, kejujuran, dan transparansi kepada semua pemangku kepentingan.</span></li>
+                <li class="flex gap-4 rounded-2xl bg-white/10 p-4"><span class="font-display text-2xl text-[#ffc933]">04</span><span>Peka terhadap kebutuhan sesama dan memberikan solusi nyata di tengah komunitas yang membutuhkan.</span></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nilai -->
+        <div class="pt-14 pb-4 px-2 sm:px-6"><h2 class="font-display uppercase text-3xl sm:text-5xl text-[#141e7a]">Nilai yang kami pegang</h2></div>
+        <div class="grid md:grid-cols-3 gap-2">
+          <div class="story-tile bg-[#ffc933] text-[#141e7a] !min-h-[260px]"><i data-lucide="scale" class="w-9 h-9"></i><h3 class="font-display uppercase text-3xl mt-auto">Integritas</h3><p class="mt-2">Mengelola seluruh bantuan dengan kejujuran dan transparansi.</p></div>
+          <div class="story-tile bg-[#fbd0f2] text-[#141e7a] !min-h-[260px]"><i data-lucide="heart" class="w-9 h-9"></i><h3 class="font-display uppercase text-3xl mt-auto">Kasih</h3><p class="mt-2">Peka terhadap kebutuhan sesama manusia yang membutuhkan pertolongan.</p></div>
+          <div class="story-tile bg-[#bde6fb] text-[#141e7a] !min-h-[260px]"><i data-lucide="hand-heart" class="w-9 h-9"></i><h3 class="font-display uppercase text-3xl mt-auto">Pelayanan</h3><p class="mt-2">Melayani dengan sepenuh hati tanpa mengharapkan imbalan.</p></div>
+        </div>
+
+        <!-- Filosofi logo -->
+        <div class="block-pale mt-2">
+          <div class="grid lg:grid-cols-2 gap-8 items-center">
+            <div>
+              <img src="img/logo.png" alt="Logo Awan Putih Foundation" class="h-20 w-auto bg-white rounded-2xl p-3">
+              <h2 class="font-display uppercase text-3xl sm:text-5xl text-[#141e7a] mt-6 leading-[1.05]">Filosofi logo</h2>
+              <p class="mt-4 text-[#141e7a] italic text-lg">“Gunakan kail yang diberikan melalui kami untuk menangkap ikan, sehingga kamu dapat berkembang dalam mengembangkan talentamu.”</p>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-2">
+              <div class="bg-white rounded-2xl p-5"><i data-lucide="bird" class="w-8 h-8 text-sky-600"></i><h3 class="font-display uppercase text-xl text-[#141e7a] mt-4">Merpati</h3><p class="text-sm text-slate-600 mt-1">Perdamaian dan kebebasan.</p></div>
+              <div class="bg-white rounded-2xl p-5"><i data-lucide="anchor" class="w-8 h-8 text-sky-600"></i><h3 class="font-display uppercase text-xl text-[#141e7a] mt-4">Kail</h3><p class="text-sm text-slate-600 mt-1">Pemberdayaan: mandiri dan berdaya.</p></div>
+              <div class="bg-white rounded-2xl p-5"><i data-lucide="wheat" class="w-8 h-8 text-sky-600"></i><h3 class="font-display uppercase text-xl text-[#141e7a] mt-4">Gandum</h3><p class="text-sm text-slate-600 mt-1">Kelimpahan dan berkat.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pendiri & struktur -->
+        <div class="pt-14 pb-4 px-2 sm:px-6"><h2 class="font-display uppercase text-3xl sm:text-5xl text-[#141e7a]">Pendiri &amp; struktur organisasi</h2></div>
+        <div class="grid md:grid-cols-2 gap-2">
+          <div class="bg-white rounded-[28px] p-8 flex items-center gap-5"><img src="img/ari.jpg" alt="Ari Kristianto" class="w-24 h-24 rounded-full object-cover shrink-0"><div><h3 class="font-display uppercase text-2xl text-[#141e7a]">Ari Kristianto</h3><p class="text-sky-600 font-semibold">Co-Founder</p></div></div>
+          <div class="bg-white rounded-[28px] p-8 flex items-center gap-5"><img src="img/tabita.jpg" alt="Tabita Indah Cahyanti" class="w-24 h-24 rounded-full object-cover shrink-0"><div><h3 class="font-display uppercase text-2xl text-[#141e7a]">Tabita Indah Cahyanti</h3><p class="text-sky-600 font-semibold">Co-Founder</p></div></div>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Dewan Pembina</h3><p class="text-sm text-slate-600 mt-1">Pengawasan dan bimbingan.</p></div>
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Ketua Yayasan</h3><p class="text-sm text-slate-600 mt-1">Kepemimpinan organisasi.</p></div>
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Sekretaris</h3><p class="text-sm text-slate-600 mt-1">Administrasi dan dokumentasi.</p></div>
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Bendahara</h3><p class="text-sm text-slate-600 mt-1">Keuangan dan akuntabilitas.</p></div>
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Divisi Program</h3><p class="text-sm text-slate-600 mt-1">Pelaksanaan program lapangan.</p></div>
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Divisi Penggalangan Dana</h3><p class="text-sm text-slate-600 mt-1">Fundraising dan kemitraan.</p></div>
+        </div>
+
+        <!-- Legalitas -->
+        <div class="pt-14 pb-4 px-2 sm:px-6"><h2 class="font-display uppercase text-3xl sm:text-5xl text-[#141e7a]">Legalitas resmi</h2></div>
+        <div class="grid md:grid-cols-3 gap-2">
+          <div class="tile"><p class="font-display text-5xl text-sky-600">01</p><h3 class="font-display uppercase text-xl text-[#141e7a] mt-6">SK Kemenkumham RI</h3><p class="text-xs font-bold text-sky-500 mt-1">No. AHU-0008202.AH.01.04 Tahun 2026</p><p class="text-sm text-slate-600 mt-2">Pengesahan badan hukum Yayasan Awan Putih Peduli oleh Menteri Hukum dan HAM Republik Indonesia.</p></div>
+          <div class="tile"><p class="font-display text-5xl text-sky-600">02</p><h3 class="font-display uppercase text-xl text-[#141e7a] mt-6">Akta pendirian</h3><p class="text-xs font-bold text-sky-500 mt-1">Dibuat di hadapan notaris berlisensi</p><p class="text-sm text-slate-600 mt-2">Memuat anggaran dasar, tujuan, struktur, dan tata kelola yayasan.</p></div>
+          <div class="tile"><p class="font-display text-5xl text-sky-600">03</p><h3 class="font-display uppercase text-xl text-[#141e7a] mt-6">Nama resmi</h3><p class="text-xs font-bold text-sky-500 mt-1">Yayasan Awan Putih Peduli</p><p class="text-sm text-slate-600 mt-2">Dikenal publik sebagai Awan Putih Foundation.</p></div>
+        </div>
+
+        <!-- Program -->
+        <div class="pt-14 pb-4 px-2 sm:px-6 flex items-end justify-between gap-3"><h2 class="font-display uppercase text-3xl sm:text-5xl text-[#141e7a]">Program unggulan</h2><button onclick="navigateTo('section-campaigns')" class="px-6 py-3 rounded-full bg-[#141e7a] text-white font-semibold text-sm hover:bg-sky-600 transition">Dukung program</button></div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Shelter &amp; panti asuhan</h3><p class="text-sm text-slate-600 mt-1">Merawat anak yatim dan anak di bawah garis kemiskinan.</p></div>
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Pendampingan lansia</h3><p class="text-sm text-slate-600 mt-1">Bantuan bagi lansia yang hidup sendiri atau di panti jompo.</p></div>
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Beasiswa &amp; pendidikan</h3><p class="text-sm text-slate-600 mt-1">Beasiswa, belajar non-formal, dan pelatihan keterampilan.</p></div>
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Pemberdayaan ekonomi</h3><p class="text-sm text-slate-600 mt-1">Bantuan usaha dan pelatihan bagi warga berpenghasilan rendah.</p></div>
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Bantuan sosial</h3><p class="text-sm text-slate-600 mt-1">Sembako, alas kaki, dan kebutuhan pokok keluarga.</p></div>
+          <div class="tile !min-h-0"><h3 class="font-display uppercase text-xl text-[#141e7a]">Perawatan khusus</h3><p class="text-sm text-slate-600 mt-1">Doa dan bantuan medis bagi keluarga yang berjuang melawan sakit.</p></div>
+        </div>
+
+        <!-- Dokumentasi -->
+        <div class="pt-14 pb-4 px-2 sm:px-6"><h2 class="font-display uppercase text-3xl sm:text-5xl text-[#141e7a]">Dokumentasi kegiatan</h2></div>
+        <div class="gallery grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] sm:auto-rows-[200px] gap-2">
+          <figure class="col-span-2 row-span-2"><img src="img/hug.jpg" alt="Kunjungan keluarga disabilitas" loading="lazy"><figcaption>Keluarga dengan disabilitas</figcaption></figure>
+          <figure><img src="img/orphan2.jpg" alt="Panti asuhan Salatiga" loading="lazy"><figcaption>Panti Asuhan Salatiga</figcaption></figure>
+          <figure><img src="img/waste2.jpg" alt="Keluarga pemulung" loading="lazy"><figcaption>Keluarga pemulung</figcaption></figure>
+          <figure><img src="img/elderly1.jpg" alt="Pendampingan lansia" loading="lazy"><figcaption>Pendampingan lansia</figcaption></figure>
+          <figure><img src="img/street2.jpg" alt="Bantuan jalanan" loading="lazy"><figcaption>Bantuan jalanan</figcaption></figure>
+        </div>
+
+        <!-- Kontak -->
+        <div class="block-pale mt-2">
+          <div class="grid lg:grid-cols-2 gap-8 items-center">
+            <div><h2 class="font-display uppercase text-4xl sm:text-6xl leading-[1.02] text-[#141e7a]">Mari bertemu &amp; berbagi</h2><p class="mt-4 text-[#141e7a]/80" data-site="address">Jl. S. Parman No. 21, Genuk Barat, Kabupaten Semarang</p></div>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a data-site-wa href="https://wa.me/628112911181" target="_blank" rel="noopener" class="flex-1 flex items-center gap-3 bg-white rounded-2xl p-5 hover:-translate-y-1 transition"><i data-lucide="phone" class="w-6 h-6 text-sky-600"></i><span><span class="block text-xs text-slate-500">WhatsApp</span><span class="font-semibold" data-site="whatsapp">+62 811-2911-181</span></span></a>
+              <a data-site-ig href="https://www.instagram.com/awanputihfoundation" target="_blank" rel="noopener" class="flex-1 flex items-center gap-3 bg-white rounded-2xl p-5 hover:-translate-y-1 transition"><i data-lucide="at-sign" class="w-6 h-6 text-sky-600"></i><span><span class="block text-xs text-slate-500">Instagram</span><span class="font-semibold">@<span data-site="instagram">awanputihfoundation</span></span></span></a>
             </div>
           </div>
         </div>
@@ -519,7 +649,7 @@
 
               <div class="pt-6 border-t border-slate-100 flex items-center justify-between text-xs">
                 <span class="text-slate-500">Efisiensi penyaluran bantuan langsung:</span>
-                <span class="font-bold text-emerald-600">94% tersalurkan langsung</span>
+                <span class="font-bold text-emerald-600" id="trans-eff">94% tersalurkan langsung</span>
               </div>
             </div>
 
@@ -568,112 +698,9 @@
         </div>
       </section>
 
-      <!-- 6. SECTION: DASBOR PENGELOLA / ADMIN -->
-      <section id="section-admin" class="hidden transition-opacity duration-300 py-10 bg-slate-100 min-h-screen">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <!-- Admin Header -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-white font-mono text-[11px] font-bold">PORTAL ADMIN</span>
-                <span class="text-xs text-slate-500">Yayasan Awan Putih • Role: Super Admin</span>
-              </div>
-              <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Sistem Manajemen & Monitoring Operasional</h2>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button onclick="exportReport('rekap-excel')" class="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold rounded-xl shadow-sm flex items-center gap-1.5">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>Ekspor Rekap Laporan</span>
-              </button>
-              <button onclick="navigateTo('section-home')" class="px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold rounded-xl shadow-sm">Kembali ke Web Publik</button>
-            </div>
-          </div>
-
-          <!-- Metric Stat Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <span class="text-xs text-slate-400 font-medium">Kas Donasi Masuk</span>
-              <p class="text-2xl font-black text-slate-900 mt-1">Rp 284.500.000</p>
-              <span class="text-[11px] text-emerald-600 font-semibold mt-2 inline-block">↑ 14.2% bulan ini</span>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <span class="text-xs text-slate-400 font-medium">Paket Logistik Gudang</span>
-              <p class="text-2xl font-black text-slate-900 mt-1">1.420 Paket</p>
-              <span class="text-[11px] text-sky-600 font-semibold mt-2 inline-block">38 paket siap kirim</span>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <span class="text-xs text-slate-400 font-medium">Transaksi Finansial</span>
-              <p class="text-2xl font-black text-slate-900 mt-1">3.850 Trx</p>
-              <span class="text-[11px] text-emerald-600 font-semibold mt-2 inline-block">99.8% otomatis webhook</span>
-            </div>
-
-            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-              <span class="text-xs text-slate-400 font-medium">Tingkat Penyaluran</span>
-              <p class="text-2xl font-black text-slate-900 mt-1">94.1%</p>
-              <span class="text-[11px] text-slate-500 font-semibold mt-2 inline-block">Sesuai KPI WTP</span>
-            </div>
-          </div>
-
-          <!-- Section Admin 1: Update Resi Logistik Barang -->
-          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-8">
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <h3 class="font-extrabold text-slate-900 text-base">Kelola Status Resi Logistik Gudang</h3>
-                <p class="text-xs text-slate-400">Klik tombol "Update Tahap" untuk memajukan progres pelacakan fisik barang donasi.</p>
-              </div>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                    <th class="py-3 px-4">Token Resi</th>
-                    <th class="py-3 px-4">Donatur</th>
-                    <th class="py-3 px-4">Kategori Barang</th>
-                    <th class="py-3 px-4">Jumlah / Volume</th>
-                    <th class="py-3 px-4">Status Terkini</th>
-                    <th class="py-3 px-4">Aksi Operator</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-inkind-table">
-                  <!-- Populated by JS -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Section Admin 2: Log Transaksi Masuk -->
-          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <h3 class="font-extrabold text-slate-900 text-base">Riwayat Transaksi Finansial Masuk</h3>
-                <p class="text-xs text-slate-400">Daftar transaksi payment gateway terkini yang telah terverifikasi sistem.</p>
-              </div>
-            </div>
-
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                    <th class="py-3 px-4">No. Transaksi</th>
-                    <th class="py-3 px-4">Nama Donatur</th>
-                    <th class="py-3 px-4">Program</th>
-                    <th class="py-3 px-4">Nominal</th>
-                    <th class="py-3 px-4">Kanal Bayar</th>
-                    <th class="py-3 px-4">Status</th>
-                    <th class="py-3 px-4">Waktu</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-transactions-table">
-                  <!-- Populated by JS -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
+      <!-- 6. SECTION: PORTAL ADMIN (dirender oleh js/admin-core.js) -->
+      <section id="section-admin" class="hidden transition-opacity duration-300 p-2 pt-24">
+        <div id="admin-root"></div>
       </section>
     </main>
 
@@ -684,12 +711,13 @@
           <div class="lg:col-span-5 space-y-5">
             <img src="img/logo-white.png" alt="Awan Putih Foundation" class="h-14 w-auto" />
             <p class="text-white/80 max-w-sm">“Menjadi perpanjangan tangan kasih Tuhan untuk memberkati dan memulihkan kehidupan orang-orang miskin di Indonesia.”</p>
-            <p class="text-sm text-white/60">Jl. S. Parman No. 21, Genuk Barat, Kabupaten Semarang<br>WhatsApp +62 811-2911-181 · @awanputihfoundation</p>
+            <p class="text-sm text-white/60"><span data-site="address">Jl. S. Parman No. 21, Genuk Barat, Kabupaten Semarang</span><br>WhatsApp <span data-site="whatsapp">+62 811-2911-181</span> · @<span data-site="instagram">awanputihfoundation</span></p>
           </div>
           <div class="lg:col-span-3">
             <h4 class="font-display uppercase text-lg mb-4 text-[#ffc933]">Navigasi</h4>
             <ul class="space-y-2 text-white/85">
               <li><a href="javascript:void(0)" onclick="navigateTo('section-home')" class="hover:text-white hover:underline">Beranda</a></li>
+              <li><a href="javascript:void(0)" onclick="navigateTo('section-about')" class="hover:text-white hover:underline">Tentang Kami</a></li>
               <li><a href="javascript:void(0)" onclick="navigateTo('section-campaigns')" class="hover:text-white hover:underline">Program Donasi</a></li>
               <li><a href="javascript:void(0)" onclick="navigateTo('section-in-kind')" class="hover:text-white hover:underline">Donasi Barang</a></li>
               <li><a href="javascript:void(0)" onclick="navigateTo('section-tracking')" class="hover:text-white hover:underline">Lacak Bantuan</a></li>
@@ -715,6 +743,12 @@
         </div>
       </div>
     </footer>
+
+    <div id="admin-modal" class="hidden" role="presentation"></div>
+    <div id="announce-bar" class="hidden fixed left-1/2 -translate-x-1/2 bottom-24 sm:bottom-5 z-30 w-max max-w-[92vw] items-center gap-3 bg-[#141e7a] text-white rounded-full pl-5 pr-2 py-2 text-sm shadow-lg" role="status">
+      <span data-announce-text></span>
+      <button onclick="dismissAnnouncement()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0" aria-label="Tutup pengumuman">✕</button>
+    </div>
 
     <!-- ==================== MODAL CHECKOUT DONASI FINANSIAL ==================== -->
     <div id="donation-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
@@ -900,5 +934,10 @@
 
     <!-- Core App Logic Script -->
     <script src="js/app.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin-core.js"></script>
+    <script src="js/admin-modules.js"></script>
+    <script src="js/site.js"></script>
   </body>
 </html>
