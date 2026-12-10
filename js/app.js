@@ -3,155 +3,40 @@
  * Integrasi Sistem Informasi & Manajemen Donasi Terpadu
  */
 
-// Initial Mock Data Store
+// Data publik diambil dari API (lihat js/api.js & docs/BACKEND.md)
 const AppData = {
-  stats: {
-    totalDana: 284500000,
-    totalPaketBarang: 1420,
-    totalDonatur: 3850,
-    tingkatAudit: '100% WTP',
-  },
-
-  campaigns: [
-    {
-      id: 1,
-      title: 'Tanggap Darurat Sembako & Pangan Jawa Tengah',
-      category: 'Bencana',
-      categoryBadge: 'bg-red-100 text-red-700',
-      image: 'img/waste2.jpg',
-      target: 50000000,
-      collected: 38500000,
-      donorsCount: 412,
-      daysLeft: 12,
-      description: 'Distribusi beras, minyak goreng, dan makanan siap santap untuk warga terdampak bencana banjir rob dan longsor di wilayah pesisir dan dataran tinggi Jawa Tengah.',
-    },
-    {
-      id: 2,
-      title: 'Beasiswa Perlengkapan Belajar Anak Yatim Piatu',
-      category: 'Pendidikan',
-      categoryBadge: 'bg-blue-100 text-blue-700',
-      image: 'img/orphan2.jpg',
-      target: 75000000,
-      collected: 52300000,
-      donorsCount: 580,
-      daysLeft: 18,
-      description: 'Penyediaan seragam, tas sekolah, buku tulis, serta bantuan SPP bulanan bagi 150 anak yatim dhuafa di Kabupaten Semarang dan sekitarnya.',
-    },
-    {
-      id: 3,
-      title: 'Layanan Medis Keliling & Paket Nutrisi Lansia Dhuafa',
-      category: 'Kesehatan',
-      categoryBadge: 'bg-emerald-100 text-emerald-700',
-      image: 'img/hug.jpg',
-      target: 30000000,
-      collected: 26800000,
-      donorsCount: 295,
-      daysLeft: 5,
-      description: 'Pemeriksaan kesehatan gratis door-to-door, obat-obatan esensial, vitamin, dan paket susu nutrisi khusus lansia tidak mampu di pedesaan.',
-    },
-    {
-      id: 4,
-      title: 'Pembangunan Sumur Bor Air Bersih Warga Kekeringan',
-      category: 'Infrastruktur',
-      categoryBadge: 'bg-amber-100 text-amber-700',
-      image: 'img/street1.jpg',
-      target: 45000000,
-      collected: 41200000,
-      donorsCount: 340,
-      daysLeft: 3,
-      description: 'Pengeboran sumber mata air tanah sedalam 65 meter dan tandon penampungan umum untuk mengatasi krisis kekeringan tahunan.',
-    },
-  ],
-
-  // Logistic & In-Kind Tracking Database
-  trackings: {
-    'AWP-LOG-8821': {
-      token: 'AWP-LOG-8821',
-      donorName: 'Budi Santoso',
-      type: 'Barang / Logistik',
-      category: 'Sembako (Beras & Minyak)',
-      quantity: '50 Kg Beras + 20 Liter Minyak',
-      origin: 'Drop-off Gudang Utama Ungaran',
-      destination: 'Dapur Umum Banjir Rob Sayung, Demak',
-      currentStep: 3, // 1: Diterima, 2: Sortir, 3: Ekspedisi, 4: Selesai
-      statusLabel: 'Dalam Pengiriman Armada Relawan',
-      statusColor: 'text-amber-600 bg-amber-50 border-amber-200',
-      timeline: [
-        {
-          title: 'Donasi Diterima di Gudang',
-          time: '26 Sep 2026, 09:15 WIB',
-          desc: 'Paket fisik diterima staf gudang cabang Kab. Semarang. Dokumen serah terima diverifikasi.',
-          done: true,
-        },
-        {
-          title: 'Sortir Kualitas & Pengemasan Ulang',
-          time: '26 Sep 2026, 14:30 WIB',
-          desc: 'Kondisi kemasan utuh, masa kedaluwarsa aman (>18 bulan). Dikemas ke dalam 25 tas bantuan darurat.',
-          done: true,
-        },
-        {
-          title: 'Pemberangkatan Armada Ekspedisi Relawan',
-          time: '27 Sep 2026, 08:00 WIB',
-          desc: 'Dimuat ke Mobil Rescue Awan Putih (Plat H 8921 AW) menuju titik posko pengungsian terdekat.',
-          done: true,
-        },
-        {
-          title: 'Serah Terima Penerima Manfaat',
-          time: 'Estimasi Hari Ini, 16:00 WIB',
-          desc: 'Penyaluran langsung kepada 25 kepala keluarga oleh tim relawan lapangan dengan tanda tangan BAST.',
-          done: false,
-        },
-      ],
-    },
-    'AWP-FIN-4512': {
-      token: 'AWP-FIN-4512',
-      donorName: 'Siti Nurhaliza (Hamba Allah)',
-      type: 'Donasi Finansial',
-      category: 'Beasiswa Pendidikan Yatim',
-      quantity: 'Rp 500.000',
-      origin: 'BCA Virtual Account (Otomatis)',
-      destination: 'Penyaluran SPP & Buku Semester Gasal',
-      currentStep: 4,
-      statusLabel: 'Telah Disalurkan 100%',
-      statusColor: 'text-emerald-700 bg-emerald-50 border-emerald-200',
-      timeline: [
-        {
-          title: 'Donasi Masuk & Terverifikasi Webhook',
-          time: '24 Sep 2026, 11:20 WIB',
-          desc: 'Pembayaran terverifikasi otomatis oleh gateway bank. E-Receipt resmi diterbitkan.',
-          done: true,
-        },
-        {
-          title: 'Alokasi ke Kas Program Pendidikan',
-          time: '24 Sep 2026, 13:00 WIB',
-          desc: 'Dana dibukukan ke rekening giro amanah beasiswa yatim dhuafa yayasan.',
-          done: true,
-        },
-        {
-          title: 'Pengadaan Alat Tulis & Seragam',
-          time: '25 Sep 2026, 10:15 WIB',
-          desc: 'Pembelian seragam sekolah dan paket buku tulis standar kurikulum merdeka.',
-          done: true,
-        },
-        {
-          title: 'Diserahkan ke Siswa Binaan',
-          time: '26 Sep 2026, 15:30 WIB',
-          desc: 'Serah terima di Panti Asuhan Bina Siwi dengan dokumentasi tanda tangan pendamping.',
-          done: true,
-        },
-      ],
-    },
-  },
-
-  // Recent Transactions Log
-  transactions: [
-    { id: 'TRX-2026-901', name: 'Ahmad Fauzi', campaign: 'Tanggap Darurat Sembako', amount: 150000, method: 'QRIS', status: 'Berhasil', time: '10 menit lalu' },
-    { id: 'TRX-2026-902', name: 'Hamba Allah', campaign: 'Beasiswa Perlengkapan Belajar', amount: 500000, method: 'BCA VA', status: 'Berhasil', time: '25 menit lalu' },
-    { id: 'TRX-2026-903', name: 'Rina Wijaya', campaign: 'Sumur Bor Air Bersih', amount: 1000000, method: 'Mandiri VA', status: 'Berhasil', time: '1 jam lalu' },
-    { id: 'TRX-2026-904', name: 'Dedi Kurniawan', campaign: 'Layanan Medis Keliling', amount: 75000, method: 'GoPay', status: 'Berhasil', time: '2 jam lalu' },
-    { id: 'TRX-2026-905', name: 'Hamba Allah', campaign: 'Tanggap Darurat Sembako', amount: 250000, method: 'ShopeePay', status: 'Berhasil', time: '3 jam lalu' },
-  ],
+  stats: { totalDana: 0, totalPaketBarang: 0, totalDonatur: 0 },
+  campaigns: [],
 };
+
+// Escape teks sebelum disisipkan ke innerHTML
+function escHtml(v) {
+  return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+}
+
+const CATEGORY_BADGE = {
+  Bencana: 'bg-red-100 text-red-700',
+  Pendidikan: 'bg-sky-100 text-sky-700',
+  Kesehatan: 'bg-emerald-100 text-emerald-700',
+  Infrastruktur: 'bg-amber-100 text-amber-800',
+};
+const categoryBadge = (cat) => CATEGORY_BADGE[cat] || 'bg-slate-100 text-slate-700';
+
+const fmtWib = (ts) => new Date(ts).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+// Muat data publik (program, statistik, pengaturan situs) dari server
+async function refreshPublic() {
+  try {
+    const [c, st] = await Promise.all([Api.get('/public/campaigns'), Api.get('/public/stats')]);
+    AppData.campaigns = c.campaigns;
+    AppData.stats = st;
+  } catch (err) {
+    console.warn('Gagal memuat data publik:', err.message);
+  }
+  renderCampaigns();
+  updateHomeStats();
+  if (typeof loadSiteSettings === 'function') await loadSiteSettings();
+}
 
 // State Controllers
 let currentSelectedCampaign = null;
@@ -241,22 +126,22 @@ function renderCampaigns(filterCategory = 'Semua') {
     btn.className = `filter-btn px-5 py-2.5 rounded-full text-sm border-2 transition-all ${isActive ? 'font-semibold ' + activeStyle : 'font-medium ' + inactiveStyle}`;
   });
 
-  const live = AppData.campaigns.filter((c) => c.active !== false);
+  const live = AppData.campaigns;
   const filtered = filterCategory === 'Semua' ? live : live.filter((c) => c.category.toLowerCase() === filterCategory.toLowerCase());
 
   const generateCardHtml = (c) => {
-    const percentage = Math.min(100, Math.round((c.collected / c.target) * 100));
+    const percentage = c.target > 0 ? Math.min(100, Math.round((c.collected / c.target) * 100)) : 0;
     return `
       <article class="reveal group bg-white rounded-[24px] overflow-hidden hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
         <div class="relative h-52 w-full overflow-hidden">
-          <img src="${c.image}" alt="${c.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
-          <span class="absolute top-3 left-3 text-xs font-semibold px-3 py-1 rounded-full ${c.categoryBadge}">${c.category}</span>
+          <img src="${escHtml(c.image)}" alt="${escHtml(c.title)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy">
+          <span class="absolute top-3 left-3 text-xs font-semibold px-3 py-1 rounded-full ${categoryBadge(c.category)}">${escHtml(c.category)}</span>
           <span class="absolute bottom-3 right-3 text-xs font-semibold px-3 py-1 rounded-full bg-white text-[#141e7a]">${c.daysLeft} hari lagi</span>
         </div>
         <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
-            <h3 class="font-display font-semibold uppercase text-[#141e7a] text-xl leading-snug line-clamp-2 mb-2">${c.title}</h3>
-            <p class="text-sm text-slate-500 line-clamp-2 mb-5">${c.description}</p>
+            <h3 class="font-display font-semibold uppercase text-[#141e7a] text-xl leading-snug line-clamp-2 mb-2">${escHtml(c.title)}</h3>
+            <p class="text-sm text-slate-500 line-clamp-2 mb-5">${escHtml(c.description)}</p>
           </div>
           <div>
             <div class="space-y-2 mb-5">
@@ -279,10 +164,10 @@ function renderCampaigns(filterCategory = 'Semua') {
   };
 
   if (container) {
-    container.innerHTML = filtered.map(generateCardHtml).join('');
+    container.innerHTML = filtered.length ? filtered.map(generateCardHtml).join('') : '<p class="col-span-full text-center text-slate-500 py-10">Belum ada program pada kategori ini.</p>';
   }
   if (homeContainer) {
-    homeContainer.innerHTML = AppData.campaigns.filter((c) => c.active !== false).slice(0, 3).map(generateCardHtml).join('');
+    homeContainer.innerHTML = AppData.campaigns.slice(0, 3).map(generateCardHtml).join('');
   }
 
   // Refresh icons
@@ -297,7 +182,8 @@ function openDonationModal(campaignId = null) {
   const modal = document.getElementById('donation-modal');
   if (!modal) return;
 
-  const campaign = campaignId ? AppData.campaigns.find((c) => c.id === campaignId) : AppData.campaigns[0];
+  const campaign = (campaignId ? AppData.campaigns.find((c) => c.id === campaignId) : AppData.campaigns[0]) || null;
+  if (!campaign) { alert('Program belum tersedia. Muat ulang halaman dan coba lagi.'); return; }
 
   currentSelectedCampaign = campaign;
   document.getElementById('modal-campaign-title').textContent = campaign.title;
@@ -412,40 +298,56 @@ function proceedToPayment() {
   showModalStep(2);
 }
 
-// Simulate Payment Completion
-function executePaymentSimulation() {
+// Kirim donasi ke server. Donasi selalu berstatus "Menunggu" sampai pembayaran diverifikasi
+// (webhook gateway di produksi / verifikasi admin). Server demo dapat mengaktifkan
+// ALLOW_SIMULATED_PAYMENT agar tombol ini langsung melunasi donasi.
+let paymentBusy = false;
+async function executePaymentSimulation() {
+  if (paymentBusy) return;
   const isAnon = document.getElementById('donor-anon-check')?.checked;
   const donorName = isAnon ? 'Hamba Allah' : document.getElementById('donor-name-input')?.value.trim() || 'Donatur Baik';
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
-
-  // Simpan ke data store bersama (muncul di portal admin: donasi, kas, laporan)
   const donorContact = document.getElementById('donor-phone-input')?.value.trim() || document.getElementById('donor-email-input')?.value.trim() || '';
-  const trx = Store.addDonation({ name: donorName, contact: isAnon ? '' : donorContact, campaign: currentSelectedCampaign, amount: currentDonationAmount, method: currentPaymentMethod, status: 'Berhasil' });
-  const trxId = trx.id;
-
-  // Re-render
-  renderCampaigns();
-  updateHomeStats();
-  renderAdminTable();
-
-  // Populate Step 3 (Receipt)
-  document.getElementById('receipt-trx-id').textContent = trxId;
-  document.getElementById('receipt-date').textContent = dateStr;
-  document.getElementById('receipt-donor').textContent = donorName;
-  document.getElementById('receipt-campaign').textContent = currentSelectedCampaign.title;
-  document.getElementById('receipt-method').textContent = currentPaymentMethod;
-  document.getElementById('receipt-amount').textContent = formatRupiah(currentDonationAmount);
-
-  showModalStep(3);
-
-  // Trigger celebration confetti
-  if (window.confetti) {
-    window.confetti({
-      particleCount: 80,
-      spread: 70,
-      origin: { y: 0.6 },
+  const btn = document.querySelector('#modal-step-2 button[onclick^="executePaymentSimulation"]');
+  paymentBusy = true;
+  if (btn) btn.disabled = true;
+  try {
+    const { donation } = await Api.post('/public/donations', {
+      name: donorName,
+      contact: isAnon ? '' : donorContact,
+      anonymous: !!isAnon,
+      amount: currentDonationAmount,
+      method: currentPaymentMethod,
+      campaignId: currentSelectedCampaign ? currentSelectedCampaign.id : undefined,
     });
+    let settled = false;
+    try {
+      await Api.post('/public/donations/' + encodeURIComponent(donation.id) + '/simulate-payment');
+      settled = true;
+    } catch {
+      /* endpoint demo nonaktif (produksi) -> donasi menunggu verifikasi */
+    }
+
+    document.getElementById('receipt-trx-id').textContent = donation.id;
+    document.getElementById('receipt-date').textContent = fmtWib(Date.now());
+    document.getElementById('receipt-donor').textContent = donorName;
+    document.getElementById('receipt-campaign').textContent = currentSelectedCampaign ? currentSelectedCampaign.title : 'Umum';
+    document.getElementById('receipt-method').textContent = currentPaymentMethod;
+    document.getElementById('receipt-amount').textContent = formatRupiah(currentDonationAmount);
+    const st = document.getElementById('receipt-status');
+    if (st) st.textContent = settled ? 'Pembayaran Diterima' : 'Menunggu Verifikasi Pembayaran';
+    const note = document.getElementById('receipt-note');
+    if (note) note.textContent = settled ? '"Terima kasih atas kebaikan Anda. Semoga menjadi amal jariyah yang membawa keberkahan melimpah."' : 'Donasi Anda tercatat. Selesaikan pembayaran sesuai metode yang dipilih; donasi akan berstatus berhasil setelah diverifikasi tim kami. Simpan nomor transaksi di atas.';
+
+    showModalStep(3);
+    if (settled) {
+      refreshPublic();
+      if (window.confetti) window.confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+    }
+  } catch (err) {
+    alert('Donasi gagal diproses: ' + err.message);
+  } finally {
+    paymentBusy = false;
+    if (btn) btn.disabled = false;
   }
 }
 
@@ -461,80 +363,54 @@ function updateHomeStats() {
 }
 
 // In-Kind (Barang) Donation Submission
-function submitInKindDonation(e) {
+async function submitInKindDonation(e) {
   e.preventDefault();
-
-  const donorName = document.getElementById('inkind-name').value.trim();
-  const donorPhone = document.getElementById('inkind-phone').value.trim();
-  const category = document.getElementById('inkind-category').value;
-  const quantity = document.getElementById('inkind-quantity').value.trim();
-  const deliveryType = document.querySelector('input[name="delivery-method"]:checked')?.value || 'Drop-off Gudang';
-  const notes = document.getElementById('inkind-notes').value.trim() || '-';
-
-  // Generate Token
-  const token = 'AWP-BRG-' + Math.floor(1000 + Math.random() * 9000);
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) + ' WIB';
-
-  // Save to Tracking Database
-  AppData.trackings[token] = {
-    token: token,
-    donorName: donorName,
-    type: 'Barang / Logistik',
-    category: category,
-    quantity: quantity,
-    origin: deliveryType,
-    destination: 'Posko Penyaluran Bantuan Yayasan',
-    currentStep: 1,
-    statusLabel: 'Terdaftar - Menunggu Penyerahan Barang',
-    statusColor: 'text-sky-700 bg-sky-50 border-sky-200',
-    timeline: [
-      {
-        title: 'Pengajuan Donasi Barang Didaftarkan',
-        time: dateStr,
-        desc: `Pengajuan diterima online. Metode: ${deliveryType}. Menunggu konfirmasi kedatangan logistik.`,
-        done: true,
-      },
-      {
-        title: 'Pemeriksaan Fisik & Sortir di Gudang',
-        time: 'Menunggu Jadwal',
-        desc: 'Pengecekan kualitas, kebersihan, serta masa kedaluwarsa oleh staf logistik.',
-        done: false,
-      },
-      {
-        title: 'Pengemasan & Penjadwalan Ekspedisi',
-        time: 'Menunggu Jadwal',
-        desc: 'Pemberian label paket dan pemuatan ke armada distribusi relawan.',
-        done: false,
-      },
-      {
-        title: 'Penyerahan kepada Penerima Manfaat',
-        time: 'Menunggu Jadwal',
-        desc: 'Distribusi langsung ke warga dengan dokumentasi BAST.',
-        done: false,
-      },
-    ],
+  const form = document.getElementById('inkind-form');
+  const btn = form.querySelector('button[type="submit"]');
+  const body = {
+    name: document.getElementById('inkind-name').value.trim(),
+    phone: document.getElementById('inkind-phone').value.trim(),
+    category: document.getElementById('inkind-category').value,
+    quantity: document.getElementById('inkind-quantity').value.trim(),
+    delivery: document.querySelector('input[name="delivery-method"]:checked')?.value || 'Drop-off Gudang Utama (Ungaran)',
+    notes: document.getElementById('inkind-notes').value.trim(),
   };
-
-  AppData.stats.totalPaketBarang += 1;
-  Object.assign(AppData.trackings[token], { createdTs: Date.now(), phone: donorPhone, assignee: '' });
-  Store.save();
-  updateHomeStats();
-  renderAdminInKindTable();
-
-  // Show Success Result inside Tracking
-  document.getElementById('inkind-form').reset();
-  alert(`Permohonan donasi logistik berhasil dibuat!\n\nNomor Token Resi Anda: ${token}\nSilakan simpan token ini untuk melacak status bantuan Anda.`);
-
-  // Directly search tracking
-  document.getElementById('tracking-input').value = token;
-  navigateTo('section-tracking');
-  executeTrackingSearch(token);
+  if (btn) btn.disabled = true;
+  try {
+    const { token } = await Api.post('/public/inkind', body);
+    form.reset();
+    alert(`Permohonan donasi logistik berhasil dibuat!\n\nNomor Token Resi Anda: ${token}\nSilakan simpan token ini untuk melacak status bantuan Anda.`);
+    document.getElementById('tracking-input').value = token;
+    navigateTo('section-tracking');
+    executeTrackingSearch(token);
+    refreshPublic();
+  } catch (err) {
+    alert('Gagal mengirim permohonan: ' + err.message);
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 // Tracking Search Logic
-function executeTrackingSearch(tokenOverride = null) {
-  const input = tokenOverride || document.getElementById('tracking-input')?.value.trim();
+const TRACK_COLORS = ['', 'text-sky-700 bg-sky-50 border-sky-200', 'text-amber-700 bg-amber-50 border-amber-200', 'text-indigo-700 bg-indigo-50 border-indigo-200', 'text-emerald-700 bg-emerald-50 border-emerald-200'];
+
+function showTrackingMessage(title, text) {
+  const resultCard = document.getElementById('tracking-result-card');
+  const emptyState = document.getElementById('tracking-empty-state');
+  if (resultCard) resultCard.classList.add('hidden');
+  if (!emptyState) return;
+  emptyState.classList.remove('hidden');
+  emptyState.innerHTML = `
+    <div class="text-center py-12 px-4 bg-white rounded-2xl border border-slate-200 shadow-soft">
+      <i data-lucide="alert-circle" class="w-12 h-12 text-slate-400 mx-auto mb-3"></i>
+      <h4 class="font-bold text-slate-800 text-base mb-1">${escHtml(title)}</h4>
+      <p class="text-xs text-slate-500 max-w-sm mx-auto">${escHtml(text)}</p>
+    </div>`;
+  if (window.lucide) window.lucide.createIcons();
+}
+
+async function executeTrackingSearch(tokenOverride = null) {
+  const input = (typeof tokenOverride === 'string' && tokenOverride) || document.getElementById('tracking-input')?.value.trim();
   const resultCard = document.getElementById('tracking-result-card');
   const emptyState = document.getElementById('tracking-empty-state');
 
@@ -543,24 +419,12 @@ function executeTrackingSearch(tokenOverride = null) {
     return;
   }
 
-  const tracking = AppData.trackings[input.toUpperCase()];
-
-  if (!tracking) {
-    if (resultCard) resultCard.classList.add('hidden');
-    if (emptyState) {
-      emptyState.classList.remove('hidden');
-      emptyState.innerHTML = `
-        <div class="text-center py-12 px-4 bg-white rounded-2xl border border-slate-200 shadow-soft">
-          <i data-lucide="alert-circle" class="w-12 h-12 text-slate-400 mx-auto mb-3"></i>
-          <h4 class="font-bold text-slate-800 text-base mb-1">Nomor Token Resi Tidak Ditemukan</h4>
-          <p class="text-xs text-slate-500 max-w-sm mx-auto mb-4">Pastikan Anda memasukkan nomor resi yang sesuai, contoh: <code class="bg-slate-100 px-1.5 py-0.5 rounded text-sky-600 font-mono">AWP-LOG-8821</code> atau <code class="bg-slate-100 px-1.5 py-0.5 rounded text-sky-600 font-mono">AWP-FIN-4512</code></p>
-          <button onclick="executeTrackingSearch('AWP-LOG-8821')" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-xl transition-all">
-            Coba Token Contoh (AWP-LOG-8821)
-          </button>
-        </div>
-      `;
-      if (window.lucide) window.lucide.createIcons();
-    }
+  let tracking;
+  try {
+    ({ tracking } = await Api.get('/public/tracking/' + encodeURIComponent(input.toUpperCase())));
+  } catch (err) {
+    if (err.status === 404) showTrackingMessage('Nomor Token Resi Tidak Ditemukan', 'Pastikan Anda memasukkan nomor resi yang sesuai, contoh format: AWP-BRG-XXXXXXXX. Resi diterima saat Anda mengirim donasi barang.');
+    else showTrackingMessage('Pelacakan tidak tersedia', err.status === 429 ? 'Terlalu banyak percobaan. Coba lagi sebentar lagi.' : err.message);
     return;
   }
 
@@ -568,7 +432,6 @@ function executeTrackingSearch(tokenOverride = null) {
   if (resultCard) {
     resultCard.classList.remove('hidden');
 
-    // Fill Meta
     document.getElementById('res-token').textContent = tracking.token;
     document.getElementById('res-donor').textContent = tracking.donorName;
     document.getElementById('res-type').textContent = tracking.type;
@@ -578,9 +441,8 @@ function executeTrackingSearch(tokenOverride = null) {
 
     const badge = document.getElementById('res-status-badge');
     badge.textContent = tracking.statusLabel;
-    badge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${tracking.statusColor}`;
+    badge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${TRACK_COLORS[tracking.currentStep] || TRACK_COLORS[1]}`;
 
-    // Render Timeline
     const timelineEl = document.getElementById('res-timeline-container');
     timelineEl.innerHTML = tracking.timeline
       .map((step, idx) => {
@@ -588,7 +450,7 @@ function executeTrackingSearch(tokenOverride = null) {
         const dotBg = isDone ? 'bg-emerald-500 text-white shadow-sm' : 'bg-slate-200 text-slate-400';
         const textTitle = isDone ? 'text-slate-800 font-bold' : 'text-slate-400 font-medium';
         const textDesc = isDone ? 'text-slate-600' : 'text-slate-400';
-
+        const time = step.done && step.ts ? fmtWib(step.ts) : 'Menunggu Jadwal';
         return `
         <div class="relative pl-10 pb-8 timeline-item">
           <div class="absolute left-2.5 top-0.5 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${dotBg}">
@@ -596,20 +458,19 @@ function executeTrackingSearch(tokenOverride = null) {
           </div>
           <div>
             <div class="flex items-center justify-between">
-              <h5 class="text-sm ${textTitle}">${step.title}</h5>
-              <span class="text-xs text-slate-400">${step.time}</span>
+              <h5 class="text-sm ${textTitle}">${escHtml(step.title)}</h5>
+              <span class="text-xs text-slate-400">${escHtml(time)}</span>
             </div>
-            <p class="text-xs ${textDesc} mt-1">${step.desc}</p>
+            <p class="text-xs ${textDesc} mt-1">${escHtml(step.desc)}</p>
           </div>
-        </div>
-      `;
+        </div>`;
       })
       .join('');
   }
 }
 
 // Chart.js Transparency Analytics
-function initTransparencyChart() {
+async function initTransparencyChart() {
   const canvas = document.getElementById('transparencyChart');
   if (!canvas) return;
 
@@ -617,15 +478,18 @@ function initTransparencyChart() {
     transparencyChartInstance.destroy();
   }
 
-  const outBy = {};
-  const okLedger = Store.get().ledger.filter((l) => l.status === 'Disetujui');
-  okLedger.filter((l) => l.type === 'out').forEach((l) => (outBy[l.category] = (outBy[l.category] || 0) + l.amount));
-  const chartLabels = Object.keys(outBy).length ? Object.keys(outBy) : ['Belum ada data'];
-  const chartData = Object.keys(outBy).length ? Object.values(outBy) : [1];
-  const totIn = okLedger.filter((l) => l.type === 'in').reduce((s, l) => s + l.amount, 0);
-  const totOut = okLedger.filter((l) => l.type === 'out').reduce((s, l) => s + l.amount, 0);
+  let tr = { totalIn: 0, totalOut: 0, expenseByCategory: [] };
+  try {
+    tr = await Api.get('/public/transparency');
+  } catch (err) {
+    console.warn('Gagal memuat transparansi:', err.message);
+  }
+  if (transparencyChartInstance) transparencyChartInstance.destroy();
+  const hasData = tr.expenseByCategory.length > 0;
+  const chartLabels = hasData ? tr.expenseByCategory.map((r) => r.category) : ['Belum ada data'];
+  const chartData = hasData ? tr.expenseByCategory.map((r) => r.total) : [1];
   const effEl = document.getElementById('trans-eff');
-  if (effEl && totIn > 0) effEl.textContent = Math.round((totOut / totIn) * 100) + '% dana terhimpun telah disalurkan';
+  if (effEl) effEl.textContent = tr.totalIn > 0 ? Math.round((tr.totalOut / tr.totalIn) * 100) + '% dana terhimpun telah disalurkan' : 'Belum ada data penyaluran';
 
   transparencyChartInstance = new Chart(canvas, {
     type: 'doughnut',
@@ -665,98 +529,14 @@ function initTransparencyChart() {
   });
 }
 
-// Admin Table Renderers
-function renderAdminTable() {
-  const tbody = document.getElementById('admin-transactions-table');
-  if (!tbody) return;
-
-  tbody.innerHTML = AppData.transactions
-    .map(
-      (t) => `
-    <tr class="border-b border-slate-100 hover:bg-slate-50/75 transition-colors">
-      <td class="py-3 px-4 text-xs font-mono font-semibold text-slate-700">${t.id}</td>
-      <td class="py-3 px-4 text-xs font-semibold text-slate-800">${t.name}</td>
-      <td class="py-3 px-4 text-xs text-slate-600">${t.campaign}</td>
-      <td class="py-3 px-4 text-xs font-bold text-slate-800">${formatRupiah(t.amount)}</td>
-      <td class="py-3 px-4 text-xs text-slate-500">${t.method}</td>
-      <td class="py-3 px-4 text-xs">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">
-          ${t.status}
-        </span>
-      </td>
-      <td class="py-3 px-4 text-xs text-slate-400">${t.time}</td>
-    </tr>
-  `,
-    )
-    .join('');
-}
-
-function renderAdminInKindTable() {
-  const tbody = document.getElementById('admin-inkind-table');
-  if (!tbody) return;
-
-  tbody.innerHTML = Object.values(AppData.trackings)
-    .map(
-      (trk) => `
-    <tr class="border-b border-slate-100 hover:bg-slate-50/75 transition-colors">
-      <td class="py-3 px-4 text-xs font-mono font-bold text-sky-600">${trk.token}</td>
-      <td class="py-3 px-4 text-xs font-semibold text-slate-800">${trk.donorName}</td>
-      <td class="py-3 px-4 text-xs text-slate-600">${trk.category}</td>
-      <td class="py-3 px-4 text-xs text-slate-600">${trk.quantity}</td>
-      <td class="py-3 px-4 text-xs">
-        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${trk.statusColor}">
-          ${trk.statusLabel}
-        </span>
-      </td>
-      <td class="py-3 px-4 text-xs">
-        <button onclick="advanceTrackingStep('${trk.token}')" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] rounded-lg transition-colors">
-          Update Tahap
-        </button>
-      </td>
-    </tr>
-  `,
-    )
-    .join('');
-}
-
-function advanceTrackingStep(token) {
-  const trk = AppData.trackings[token];
-  if (!trk) return;
-
-  if (trk.currentStep < 4) {
-    trk.currentStep += 1;
-    trk.timeline[trk.currentStep - 1].done = true;
-    trk.timeline[trk.currentStep - 1].time = 'Baru saja diperbarui';
-
-    if (trk.currentStep === 2) {
-      trk.statusLabel = 'Tahap Sortir & Pengecekan Mutu';
-      trk.statusColor = 'text-blue-700 bg-blue-50 border-blue-200';
-    } else if (trk.currentStep === 3) {
-      trk.statusLabel = 'Dalam Perjalanan Distribusi';
-      trk.statusColor = 'text-amber-700 bg-amber-50 border-amber-200';
-    } else if (trk.currentStep === 4) {
-      trk.statusLabel = 'Selesai Disalurkan ke Penerima';
-      trk.statusColor = 'text-emerald-700 bg-emerald-50 border-emerald-200';
-    }
-
-    renderAdminInKindTable();
-    alert(`Status resi ${token} berhasil dinaikkan ke Tahap ${trk.currentStep}: ${trk.statusLabel}`);
-  } else {
-    alert(`Status resi ${token} sudah mencapai tahap akhir (100% Selesai Disalurkan).`);
-  }
-}
-
 // Export Simulated Report
-function exportReport(format) {
-  alert(`Mengunduh Rekapitulasi Laporan Donasi & Penyaluran Awan Putih Foundation (Format: ${format.toUpperCase()}).\nFile siap dikomparasikan untuk akuntabilitas publik.`);
+function exportReport() {
+  alert('Unduhan laporan publik akan tersedia setelah audit periode berjalan diterbitkan. Untuk permintaan laporan, hubungi yayasan lewat kontak di bagian bawah halaman.');
 }
 
 // DOM Ready Init
 document.addEventListener('DOMContentLoaded', () => {
-  renderCampaigns();
-  updateHomeStats();
-  renderAdminTable();
-  renderAdminInKindTable();
+  refreshPublic();
 
   // Attach in-kind form listener
   const inKindForm = document.getElementById('inkind-form');
@@ -764,11 +544,6 @@ document.addEventListener('DOMContentLoaded', () => {
     inKindForm.addEventListener('submit', submitInKindDonation);
   }
 
-  // Pre-load tracking search for default sample
-  const trackingInput = document.getElementById('tracking-input');
-  if (trackingInput && trackingInput.value) {
-    executeTrackingSearch(trackingInput.value);
-  }
 
   if (window.lucide) {
     window.lucide.createIcons();
@@ -835,7 +610,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Copy bank account number (How-to-help card)
 function copyRekening(card) {
-  const num = (typeof Store !== 'undefined' ? Store.get().settings.bankNumber : '032701566566564');
+  const num = (typeof siteSettings !== 'undefined' && siteSettings.bankNumber) || '';
+  if (!num) return;
   const hint = card.querySelector('[data-copy-hint]');
   const done = () => { if (hint) { hint.textContent = 'Nomor rekening tersalin ✓'; setTimeout(() => (hint.textContent = 'Klik untuk menyalin nomor'), 2500); } };
   if (navigator.clipboard) navigator.clipboard.writeText(num).then(done).catch(done); else done();

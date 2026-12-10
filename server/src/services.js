@@ -7,12 +7,12 @@ const uid = (prefix) => `${prefix}-${Date.now().toString(36).toUpperCase()}${ran
 const LEDGER_OUT = ['Bantuan Pangan & Sembako', 'Beasiswa & Pendidikan', 'Layanan Medis & Kesehatan', 'Infrastruktur Air Bersih', 'Operasional & Logistik', 'Honor & Transport Relawan', 'Lain-lain'];
 const LEDGER_IN = ['Donasi Dana', 'Donasi Tunai / Langsung', 'Hibah / CSR', 'Lain-lain'];
 const CAMPAIGN_CATEGORIES = ['Bencana', 'Pendidikan', 'Kesehatan', 'Infrastruktur'];
-const PUBLIC_METHODS = ['QRIS', 'BCA VA', 'Mandiri VA', 'BRI VA', 'GoPay', 'OVO', 'ShopeePay', 'Transfer Bank'];
+const PUBLIC_METHODS = ['QRIS', 'BCA VA', 'Mandiri VA', 'GoPay / ShopeePay', 'Transfer Bank'];
 const ADMIN_METHODS = [...PUBLIC_METHODS, 'Tunai'];
 const BENEFICIARY_GROUPS = ['Shelter & Panti Asuhan', 'Pendampingan Lansia', 'Beasiswa & Pendidikan', 'Pemberdayaan Ekonomi', 'Bantuan Sosial', 'Perawatan Khusus', 'Tanggap Darurat'];
 const POST_TAGS = ['Kegiatan', 'Laporan', 'Pengumuman', 'Cerita'];
-const INKIND_CATEGORIES = ['Sembako (Beras & Minyak)', 'Pakaian Layak Pakai', 'Buku & Alat Tulis', 'Obat & Perlengkapan Medis', 'Lainnya'];
-const DELIVERY = ['Antar sendiri ke Drop Point Gudang', 'Layanan Jemput Donasi Relawan'];
+const INKIND_CATEGORIES = ['Sembako & Pangan Tahan Lama', 'Pakaian Layak Pakai', 'Perlengkapan Belajar & Buku', 'Perlengkapan Medis & Popok Lansia', 'Selimut & Kasur Lipat Darurat', 'Lainnya'];
+const DELIVERY = ['Drop-off Gudang Utama (Ungaran)', 'Layanan Jemput Relawan'];
 
 const STEPS = [
   ['Pengajuan Donasi Barang Didaftarkan', 'Pengajuan diterima. Menunggu konfirmasi kedatangan logistik.'],
@@ -78,13 +78,13 @@ function createDonation(db, { name, contact, campaignId, amount, method, created
 }
 
 // ---------- tracking ----------
-function createTracking(db, { donorName, phone, category, quantity, origin, destination }) {
+function createTracking(db, { donorName, phone, category, quantity, origin, destination, notes }) {
   let token;
   do token = 'AWP-BRG-' + randomCode(8);
   while (db.prepare('SELECT 1 FROM trackings WHERE token = ?').get(token));
   const now = Date.now();
-  db.prepare('INSERT INTO trackings (token, donor_name, phone, category, quantity, origin, destination, current_step, created_at) VALUES (?,?,?,?,?,?,?,1,?)').run(
-    token, donorName, phone, category, quantity, origin, destination || 'Posko Penyaluran Bantuan Yayasan', now,
+  db.prepare('INSERT INTO trackings (token, donor_name, phone, category, quantity, origin, destination, notes, current_step, created_at) VALUES (?,?,?,?,?,?,?,?,1,?)').run(
+    token, donorName, phone, category, quantity, origin, destination || 'Posko Penyaluran Bantuan Yayasan', notes || '', now,
   );
   const ins = db.prepare('INSERT INTO tracking_steps (token, step, title, description, done, ts) VALUES (?,?,?,?,?,?)');
   STEPS.forEach((s, i) => ins.run(token, i + 1, s[0], s[1], i === 0 ? 1 : 0, i === 0 ? now : null));
@@ -110,7 +110,7 @@ function trackingDto(db, t, { admin = false } = {}) {
     statusLabel: STATUS_LABEL[t.current_step],
     timeline: steps.map((s) => ({ title: s.title, desc: s.description, done: !!s.done, ts: s.ts })),
   };
-  if (admin) Object.assign(dto, { phone: t.phone, assignee: t.assignee, createdTs: t.created_at });
+  if (admin) Object.assign(dto, { phone: t.phone, assignee: t.assignee, notes: t.notes, createdTs: t.created_at });
   return dto;
 }
 

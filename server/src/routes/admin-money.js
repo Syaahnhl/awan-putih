@@ -121,7 +121,9 @@ module.exports = (app) => {
     if (q.to) { where.push('ts < ?'); args.push(parseDay(q.to, 'to') + 14 * 3600_000); }
     const limit = v.int(q.limit, 'limit', { min: 1, max: 2000, def: 500 });
     const rows = db.prepare(`SELECT * FROM ledger ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY ts DESC, id DESC LIMIT ?`).all(...args, limit);
-    return { ledger: rows.map(ledgerDto) };
+    // total seluruh buku kas (tidak terpengaruh filter/limit) untuk kartu ringkasan
+    const totals = { in: sumLedger('in'), out: sumLedger('out'), pending: db.prepare("SELECT COUNT(*) AS n FROM ledger WHERE status = 'Menunggu'").get().n };
+    return { ledger: rows.map(ledgerDto), totals: { ...totals, balance: totals.in - totals.out } };
   });
 
   router.add('POST', '/admin/ledger', { auth: true }, (ctx) => {

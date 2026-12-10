@@ -1,11 +1,10 @@
 # Backend Awan Putih Foundation — Rancangan & Panduan
 
-Backend ini menggantikan `js/store.js` (data) dan `js/auth.js` (login/otorisasi) yang saat ini berjalan di
-browser. Pindahnya logika ke server membuat keamanan **benar-benar ditegakkan**: pemeriksaan hak akses,
+Backend ini menggantikan `js/store.js` (data) dan `js/auth.js` (login/otorisasi) prototipe lama yang berjalan di
+browser (kedua berkas itu sudah dihapus). Pindahnya logika ke server membuat keamanan **benar-benar ditegakkan**: pemeriksaan hak akses,
 aturan keuangan, dan log audit tidak lagi bisa dilewati lewat DevTools.
 
-> **Status:** backend + API + 43 test otomatis sudah jadi di folder `server/`. **Frontend belum
-> dipindahkan ke API** (masih memakai `localStorage`) — lihat bagian [Migrasi frontend](#migrasi-frontend).
+> **Status:** backend + API + 43 test otomatis di folder `server/`, dan **frontend sudah dimigrasikan ke API** (`js/api.js`; lihat [Migrasi frontend](#8-migrasi-frontend)). Situs disajikan oleh server yang sama (satu origin), jadi buka `http://localhost:3000`, bukan berkas HTML langsung.
 
 ## 1. Keputusan arsitektur
 
@@ -156,22 +155,27 @@ Basis: `/api/v1`. Galat berbentuk `{ "error": "pesan" }`. Perubahan data butuh `
 
 ## 8. Migrasi frontend
 
-Antarmuka lama bersifat **sinkron** (`Store.get()`), API bersifat **asinkron**. Langkah yang disarankan,
-berurutan dan bisa dirilis bertahap:
+**Selesai.** Ringkasan hasilnya:
 
-1. **`js/api.js`** — pembungkus `fetch` (`credentials: 'same-origin'`, JSON, penanganan 401 ⇒ layar login,
-   403 `MUST_CHANGE_PASSWORD` ⇒ layar ganti sandi).
-2. **Situs publik** (`app.js`, `site.js`): `GET /public/*` untuk program, statistik, pengaturan, kabar,
-   transparansi; `POST /public/donations` dan `/public/inkind`; lacak via `/public/tracking/:token`. Struk donasi
-   menampilkan status *Menunggu* sampai terverifikasi (atau memanggil `simulate-payment` di mode demo).
-3. **Admin** (`admin-core.js`, `admin-modules.js`): hapus `Store`/`Auth`; tiap modul memanggil API lalu me-render.
-   Pemeriksaan `can()` di UI cukup memakai `permissions` dari `GET /auth/me` (hanya untuk UX — server tetap
-   penegak). Hapus `layar Setup` lokal → pakai `/auth/status` + `/auth/setup` dengan kolom token.
-4. Hapus `js/store.js` dan `js/auth.js`, hapus `localStorage` `awp_db_v1`.
-5. Uji end-to-end di peramban terhadap server sungguhan; tambahkan ke test bila ada alur baru.
+- `js/api.js` — pembungkus `fetch` (`credentials: 'same-origin'`, JSON). Respons 401 ⇒ layar login, 403
+  `MUST_CHANGE_PASSWORD` ⇒ layar ganti sandi, `429` ⇒ pesan dari server.
+- Situs publik (`app.js`, `site.js`) memakai `GET /public/*`, `POST /public/donations` & `/public/inkind`, dan
+  `/public/tracking/:token`. Struk donasi berstatus *Menunggu Verifikasi* kecuali server dijalankan dengan
+  `ALLOW_SIMULATED_PAYMENT=true` (mode demo).
+- Portal admin (`admin-core.js`, `admin-modules.js`): setiap modul punya `load()` (memanggil API) dan `render()`.
+  `can()` memakai `permissions` dari `GET /auth/me` (hanya UX — server tetap penegak). Layar Setup memakai
+  `/auth/status` + `/auth/setup` dengan kolom token setup. Daftar kategori/metode diambil dari `GET /meta`.
+- `js/store.js`, `js/auth.js`, dan `localStorage` `awp_db_v1` dihapus. Fitur "pulihkan/atur ulang" prototipe
+  dihapus; diganti ekspor JSON dari server dan salinan berkas database untuk cadangan penuh.
+- Diuji end-to-end di peramban: setup → login → seluruh 13 modul, donasi publik → verifikasi admin → total
+  publik, donasi barang → naikkan tahap → pelacakan publik, peran terbatas (menu & 403), penguncian login.
 
-Pemetaan field yang berbeda: `donorsCount`/`daysLeft`/`categoryBadge` — badge warna kini dihitung di frontend
-dari `category`; `timeline[].time` → `timeline[].ts` (epoch ms); jumlah uang selalu bilangan bulat rupiah.
+Perubahan di sisi server yang menyertai migrasi: `GET /meta`, `GET /admin/inkind`, total buku kas pada
+`GET /admin/ledger`, kolom `notes` pada donasi barang (migrasi skema 2), daftar enum disamakan dengan formulir
+publik, dan `worker-src blob:` pada CSP (efek confetti).
+
+Pemetaan field yang berbeda dari prototipe: badge warna kategori dihitung di frontend dari `category`;
+`timeline[].time` → `timeline[].ts` (epoch ms); jumlah uang selalu bilangan bulat rupiah.
 
 ## 9. Deploy singkat (VPS)
 

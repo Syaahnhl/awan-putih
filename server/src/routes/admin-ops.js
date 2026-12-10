@@ -34,12 +34,18 @@ module.exports = (app) => {
         quantity: v.str(b.quantity, 'Jumlah / volume', { max: 80 }),
         origin: v.oneOf(b.origin, 'Metode penyerahan', S.DELIVERY),
         destination: v.str(b.destination, 'Tujuan', { max: 120, optional: true }),
+        notes: v.str(b.notes, 'Catatan', { max: 300, optional: true }),
       }),
     );
     app.audit(ctx.user.username, 'tracking.buat', token, ctx.ip);
     ctx.status = 201;
     return { token };
   });
+
+  // Daftar donasi barang untuk peran yang boleh melihat donasi (mis. Bendahara) — hanya baca.
+  router.add('GET', '/admin/inkind', { perm: 'donasi.view' }, () => ({
+    inkind: db.prepare('SELECT * FROM trackings ORDER BY created_at DESC LIMIT 500').all().map((t) => ({ token: t.token, donorName: t.donor_name, category: t.category, quantity: t.quantity, currentStep: t.current_step, statusLabel: S.STATUS_LABEL[t.current_step], createdTs: t.created_at })),
+  }));
 
   const getTracking = (token) => {
     const t = db.prepare('SELECT * FROM trackings WHERE token = ?').get(String(token).toUpperCase());

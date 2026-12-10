@@ -88,7 +88,7 @@ describe('keamanan HTTP', () => {
   test('simulasi pembayaran (hanya bila diaktifkan): donasi menjadi Berhasil sekali saja', async () => {
     app.limiter.reset();
     const pub = new Client(app.base);
-    const d = (await pub.post('/api/v1/public/donations', { name: 'Simulasi', amount: 30000, method: 'GoPay' })).json.donation;
+    const d = (await pub.post('/api/v1/public/donations', { name: 'Simulasi', amount: 30000, method: 'GoPay / ShopeePay' })).json.donation;
     assert.equal((await pub.post(`/api/v1/public/donations/${d.id}/simulate-payment`)).status, 200);
     assert.equal((await pub.post(`/api/v1/public/donations/${d.id}/simulate-payment`)).status, 409);
     assert.equal((await pub.get(`/api/v1/public/donations/${d.id}`)).json.donation.status, 'Berhasil');

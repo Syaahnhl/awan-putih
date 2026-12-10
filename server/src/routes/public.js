@@ -9,6 +9,13 @@ const campaignDto = (c) => ({ id: c.id, title: c.title, category: c.category, im
 module.exports = (app) => {
   const { db, cfg, router, limiter } = app;
 
+  // Daftar nilai yang valid — satu sumber kebenaran untuk frontend (form admin & publik).
+  router.add('GET', '/meta', () => ({
+    ledgerIn: S.LEDGER_IN, ledgerOut: S.LEDGER_OUT, campaignCategories: S.CAMPAIGN_CATEGORIES, publicMethods: S.PUBLIC_METHODS, adminMethods: S.ADMIN_METHODS,
+    beneficiaryGroups: S.BENEFICIARY_GROUPS, postTags: S.POST_TAGS, inkindCategories: S.INKIND_CATEGORIES, delivery: S.DELIVERY,
+    roles: Object.fromEntries(Object.entries(require('../rbac').ROLES).map(([k, r]) => [k, r.label])),
+  }));
+
   router.add('GET', '/public/campaigns', () => ({ campaigns: db.prepare('SELECT * FROM campaigns WHERE active = 1 ORDER BY id').all().map(campaignDto) }));
 
   router.add('GET', '/public/stats', () => ({
@@ -86,6 +93,7 @@ module.exports = (app) => {
         category: v.oneOf(b.category, 'Kategori barang', S.INKIND_CATEGORIES),
         quantity: v.str(b.quantity, 'Jumlah / volume', { max: 80 }),
         origin: v.oneOf(b.delivery, 'Metode penyerahan', S.DELIVERY),
+        notes: v.str(b.notes, 'Catatan', { max: 300, optional: true }),
       }),
     );
     ctx.status = 201;

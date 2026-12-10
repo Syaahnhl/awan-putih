@@ -152,6 +152,8 @@ const MIGRATIONS = [
     published INTEGER NOT NULL DEFAULT 1
   );
   `,
+  // 2: catatan donatur pada donasi barang
+  `ALTER TABLE trackings ADD COLUMN notes TEXT NOT NULL DEFAULT '';`,
 ];
 
 const DEFAULT_SETTINGS = {

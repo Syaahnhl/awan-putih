@@ -211,14 +211,14 @@
               <p class="text-white/80 max-w-lg">Masukkan nomor resi dan lihat perjalanan donasi barangmu — dari diterima, disortir, dikirim, sampai tiba.</p>
               <div class="flex gap-2 max-w-md bg-white rounded-full p-1.5">
                 <div class="relative flex-1"><i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                  <input type="text" id="home-tracking-input" placeholder="Contoh: AWP-LOG-8821" value="AWP-LOG-8821" aria-label="Nomor resi" class="w-full pl-10 pr-3 py-3 bg-transparent text-sm font-mono font-bold text-slate-800 focus:outline-none" />
+                  <input type="text" id="home-tracking-input" placeholder="Contoh: AWP-BRG-XXXXXXXX" aria-label="Nomor resi" class="w-full pl-10 pr-3 py-3 bg-transparent text-sm font-mono font-bold text-slate-800 focus:outline-none" />
                 </div>
                 <button onclick="document.getElementById('tracking-input').value = document.getElementById('home-tracking-input').value; navigateTo('section-tracking'); executeTrackingSearch();" class="btn-sun px-6 text-sm shrink-0">Lacak</button>
               </div>
             </div>
             <div class="reveal bg-white text-slate-800 rounded-[28px] p-6 sm:p-8 space-y-5">
               <div class="flex items-center justify-between">
-                <div><p class="text-xs text-slate-500">Resi</p><p class="font-mono font-bold text-sky-700">AWP-LOG-8821</p></div>
+                <div><p class="text-xs text-slate-500">Resi (contoh tampilan)</p><p class="font-mono font-bold text-sky-700">AWP-BRG-CONTOH</p></div>
                 <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Dalam Pengiriman</span>
               </div>
               <div class="flex items-center justify-between text-center text-[11px] font-semibold">
@@ -548,7 +548,7 @@
                 <input
                   type="text"
                   id="tracking-input"
-                  placeholder="Masukkan Nomor Resi / Token (Contoh: AWP-LOG-8821)"
+                  placeholder="Masukkan Nomor Resi / Token (Contoh: AWP-BRG-XXXXXXXX)"
                   class="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono focus:ring-2 focus:ring-sky-500 focus:outline-none uppercase"
                 />
               </div>
@@ -557,32 +557,10 @@
                 <span>Lacak Sekarang</span>
               </button>
             </div>
-            <div class="flex items-center gap-2 mt-3 text-xs text-slate-500">
-              <span>Coba token demo:</span>
-              <button
-                onclick="
-                  document.getElementById('tracking-input').value = 'AWP-LOG-8821';
-                  executeTrackingSearch();
-                "
-                class="text-sky-600 hover:underline font-mono font-semibold"
-              >
-                AWP-LOG-8821 (Barang)
-              </button>
-              <span>•</span>
-              <button
-                onclick="
-                  document.getElementById('tracking-input').value = 'AWP-FIN-4512';
-                  executeTrackingSearch();
-                "
-                class="text-sky-600 hover:underline font-mono font-semibold"
-              >
-                AWP-FIN-4512 (Dana)
-              </button>
-            </div>
           </div>
 
           <!-- Result Card -->
-          <div id="tracking-result-card" class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-soft space-y-8">
+          <div id="tracking-result-card" class="hidden bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-soft space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
               <div>
                 <div class="flex items-center gap-2 mb-1">
@@ -875,7 +853,7 @@
             <div class="space-y-2">
               <button onclick="executePaymentSimulation()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
                 <i data-lucide="check-circle" class="w-4 h-4"></i>
-                <span>Simulasikan Pembayaran Berhasil</span>
+                <span>Saya Sudah Membayar / Konfirmasi Donasi</span>
               </button>
               <button onclick="showModalStep(1)" class="w-full py-2.5 text-xs text-slate-500 hover:text-slate-700 font-semibold transition-colors">&larr; Ubah Nominal / Metode</button>
             </div>
@@ -889,7 +867,7 @@
               </div>
 
               <div>
-                <span class="text-xs font-bold text-emerald-600 uppercase tracking-widest">Pembayaran Diterima</span>
+                <span id="receipt-status" class="text-xs font-bold text-emerald-600 uppercase tracking-widest">Pembayaran Diterima</span>
                 <h4 class="text-xl font-black text-slate-900 mt-0.5">E-RECEIPT RESMI DONASI</h4>
                 <p class="text-[11px] text-slate-400 font-mono" id="receipt-trx-id">AWP-PAY-892102</p>
               </div>
@@ -917,7 +895,7 @@
                 </div>
               </div>
 
-              <div class="text-[11px] text-slate-500 italic">"Terima kasih atas kebaikan Anda. Semoga menjadi amal jariyah yang membawa keberkahan melimpah."</div>
+              <div id="receipt-note" class="text-[11px] text-slate-500 italic">"Terima kasih atas kebaikan Anda. Semoga menjadi amal jariyah yang membawa keberkahan melimpah."</div>
             </div>
 
             <div class="space-y-2">
@@ -933,9 +911,8 @@
     </div>
 
     <!-- Core App Logic Script -->
+    <script src="js/api.js"></script>
     <script src="js/app.js"></script>
-    <script src="js/store.js"></script>
-    <script src="js/auth.js"></script>
     <script src="js/admin-core.js"></script>
     <script src="js/admin-modules.js"></script>
     <script src="js/site.js"></script>

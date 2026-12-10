@@ -60,7 +60,7 @@ describe('donasi, keuangan, pelacakan', () => {
   });
 
   test('tolak donasi butuh alasan dan hanya dari Menunggu', async () => {
-    const created = await new Client(app.base).post(`${P}/donations`, { name: 'Tolak', amount: 20000, method: 'GoPay' });
+    const created = await new Client(app.base).post(`${P}/donations`, { name: 'Tolak', amount: 20000, method: 'GoPay / ShopeePay' });
     const id = created.json.donation.id;
     assert.equal((await bendahara.post(`${A}/donations/${id}/reject`, {})).status, 400);
     assert.equal((await bendahara.post(`${A}/donations/${id}/reject`, { reason: 'Tidak ada dana masuk' })).status, 200);
@@ -165,7 +165,7 @@ describe('donasi, keuangan, pelacakan', () => {
 
   test('pelacakan: publik membuat resi, nama disamarkan, telepon tersembunyi', async () => {
     const pub = new Client(app.base);
-    const r = await pub.post(`${P}/inkind`, { name: 'Siti Rahayu Putri', phone: '0811223344', category: 'Sembako (Beras & Minyak)', quantity: '20 dus', delivery: 'Layanan Jemput Donasi Relawan' });
+    const r = await pub.post(`${P}/inkind`, { name: 'Siti Rahayu Putri', phone: '0811223344', category: 'Sembako & Pangan Tahan Lama', quantity: '20 dus', delivery: 'Layanan Jemput Relawan' });
     assert.equal(r.status, 201);
     assert.match(r.json.token, /^AWP-BRG-[A-Z2-9]{8}$/);
     const t = (await pub.get(`${P}/tracking/${r.json.token.toLowerCase()}`)).json.tracking;
@@ -173,12 +173,12 @@ describe('donasi, keuangan, pelacakan', () => {
     assert.ok(!JSON.stringify(t).includes('0811223344'));
     assert.equal(t.currentStep, 1);
     assert.equal((await pub.get(`${P}/tracking/AWP-BRG-TIDAKADA`)).status, 404);
-    assert.equal((await pub.post(`${P}/inkind`, { name: 'x', category: 'Senjata', quantity: '1', delivery: 'Layanan Jemput Donasi Relawan' })).status, 400);
+    assert.equal((await pub.post(`${P}/inkind`, { name: 'x', category: 'Senjata', quantity: '1', delivery: 'Layanan Jemput Relawan' })).status, 400);
   });
 
   test('pelacakan: logistik menaikkan tahap sampai selesai, lalu 409; publik melihat perubahan', async () => {
     const pub = new Client(app.base);
-    const { token } = (await pub.post(`${P}/inkind`, { name: 'Andi', category: 'Pakaian Layak Pakai', quantity: '5 karung', delivery: 'Antar sendiri ke Drop Point Gudang' })).json;
+    const { token } = (await pub.post(`${P}/inkind`, { name: 'Andi', category: 'Pakaian Layak Pakai', quantity: '5 karung', delivery: 'Drop-off Gudang Utama (Ungaran)' })).json;
     assert.equal((await bendahara.post(`${A}/trackings/${token}/advance`, {})).status, 403);
     for (let step = 2; step <= 4; step++) {
       const r = await logistik.post(`${A}/trackings/${token}/advance`, { note: `catatan ${step}` });

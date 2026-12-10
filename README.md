@@ -73,7 +73,7 @@ Platform ini hadir sebagai solusi terpadu **End-to-End**:
 Profil yayasan, pendiri, visi & misi, nilai, filosofi logo, struktur organisasi, legalitas, program unggulan, dokumentasi kegiatan, dan kontak. Teks kontak/rekening pada halaman ini ikut berubah saat diubah dari portal admin.
 
 ### 6. Portal Admin (Backoffice)
-Buka menu **Admin** → situs menampilkan layar *Setup* (pertama kali) lalu layar *Login*.
+Buka menu **Admin** → situs menampilkan layar *Setup* (pertama kali, memakai token yang dicetak di console server) lalu layar *Login*. Seluruh data & login ditangani backend (`server/`).
 
 | Modul | Fungsi |
 | :--- | :--- |
@@ -88,16 +88,16 @@ Buka menu **Admin** → situs menampilkan layar *Setup* (pertama kali) lalu laya
 | **Kelola Website** | Teks hero, kontak, rekening, alamat, bilah pengumuman, dan "Kabar Terbaru" tanpa menyentuh kode |
 | **Staf & Akses** | Tambah staf (kata sandi sementara), ubah peran, nonaktifkan, reset sandi, buka kunci |
 | **Log Audit** | Jejak login, perubahan data & akses, ekspor CSV |
-| **Sistem & Cadangan** | Unduh / pulihkan cadangan JSON, atur ulang data contoh |
+| **Sistem & Cadangan** | Ekspor data JSON (tanpa hash kata sandi) dan panduan cadangan database |
 
 **Peran (RBAC):** Super Admin (akses penuh), Bendahara (donasi, donatur, keuangan, laporan), Logistik (pelacakan, penyaluran), Konten (program, website, laporan), Staf (pelacakan, penyaluran, ajukan pengeluaran).
 
-**Keamanan yang diterapkan:** tidak ada akun/kata sandi bawaan (akun Super Admin dibuat di layar Setup); kata sandi di-hash PBKDF2-SHA256 (150.000 iterasi, salt per pengguna) dengan kebijakan ≥10 karakter + huruf besar/kecil/angka/simbol; kunci 5 menit setelah 5 kali gagal login (termasuk username yang tidak ada); sesi berakhir setelah 15 menit tidak aktif atau 8 jam; kata sandi sementara wajib diganti saat login pertama; semua aksi sensitif dicek hak aksesnya dan dicatat di log audit; seluruh data pengguna di-escape sebelum ditampilkan; ekspor CSV memakai penangkal *formula injection*.
+**Keamanan yang diterapkan:** tidak ada akun/kata sandi bawaan (akun Super Admin dibuat di layar Setup); kata sandi di-hash scrypt (salt per pengguna) dengan kebijakan ≥10 karakter + huruf besar/kecil/angka/simbol; kunci 5 menit setelah 5 kali gagal login (termasuk username yang tidak ada); sesi (cookie HttpOnly, token acak yang hanya disimpan sebagai hash di server) berakhir setelah 15 menit tidak aktif atau 8 jam; kata sandi sementara wajib diganti saat login pertama; semua aksi sensitif dicek hak aksesnya dan dicatat di log audit; seluruh data pengguna di-escape sebelum ditampilkan; ekspor CSV memakai penangkal *formula injection*.
 
-> ⚠️ **Batasan penting (prototipe):** autentikasi dan data berjalan di browser (`localStorage`/`sessionStorage`), bukan di server. Siapa pun yang menguasai browser/perangkat dapat membaca atau mengubah data, dan pemeriksaan hak akses dapat dilewati lewat DevTools. Berkas cadangan memuat hash kata sandi staf — simpan di tempat aman. Untuk operasional sungguhan, pindahkan autentikasi, database, dan otorisasi ke backend (HTTPS + API), lalu ganti isi `js/store.js` dan `js/auth.js` dengan panggilan API (antarmuka `Store.*` / `Auth.*` sengaja dipertahankan).
+> ℹ️ **Hak akses ditegakkan di server.** Pengecekan izin di antarmuka hanya untuk kenyamanan; setiap permintaan API diperiksa ulang oleh backend. Batasan yang masih ada (tidak ada payment gateway sungguhan, CSP longgar karena Tailwind CDN, rate limiter di memori, belum ada MFA/reset sandi lewat email, wajib HTTPS di produksi) dijelaskan di [docs/BACKEND.md](docs/BACKEND.md#batasan-yang-perlu-diketahui).
 
 ### 7. Backend API (server/)
-Backend Node.js + SQLite (tanpa dependensi npm) yang menegakkan login, hak akses, aturan keuangan, dan log audit di sisi server — pengganti `js/store.js` dan `js/auth.js`. Status: **API + 43 test otomatis selesai; frontend belum dipindahkan ke API**.
+Backend Node.js + SQLite (tanpa dependensi npm) yang menegakkan login, hak akses, aturan keuangan, dan log audit di sisi server. Frontend (situs publik + portal admin) sudah memakai API ini (`js/api.js`); status: **API + 43 test otomatis, frontend terhubung**.
 
 ```bash
 cd server
@@ -129,15 +129,17 @@ Repositori ini telah dikonfigurasi agar dapat langsung dijalankan tanpa dependen
    cd awan-putih
    ```
 
-2. **Jalankan web server lokal:**
-   Anda dapat menggunakan ekstensi *Live Server* di VS Code, atau menggunakan perintah Python bawaan:
+2. **Jalankan backend (Node.js ≥ 22.13, tanpa `npm install`):**
    ```bash
-   # Menggunakan Python 3:
-   python -m http.server 8080
+   cd server
+   npm run seed:demo   # opsional: program & penerima contoh
+   npm start           # server juga menyajikan situs; token setup dicetak di console
    ```
 
 3. **Buka di browser:**
-   Akses `http://localhost:8080` pada peramban web pilihan Anda.
+   Akses `http://localhost:3000`, lalu menu **Admin** untuk membuat akun Super Admin pertama (isi token setup dari console).
+
+   > Situs **harus dibuka dari alamat server** (satu origin) — membukanya dari file/`python -m http.server` tidak akan memuat data karena API tidak tersedia. Untuk demo tanpa payment gateway, jalankan dengan `ALLOW_SIMULATED_PAYMENT=true` (tombol bayar langsung melunasi donasi); tanpa itu donasi publik berstatus *Menunggu* sampai diverifikasi admin.
 
 ---
 
@@ -155,11 +157,13 @@ awan-putih/
 │
 ├── js/
 │   ├── app.js              # Situs publik: kampanye, checkout donasi, pelacakan
-│   ├── store.js            # Lapisan data bersama (localStorage; ganti dengan API)
-│   ├── auth.js             # Login, hash PBKDF2, sesi, peran & hak akses
+│   ├── api.js              # Klien API (fetch, penanganan 401/403)
 │   ├── admin-core.js       # Kerangka portal admin, dasbor, donasi, donatur, keuangan
 │   ├── admin-modules.js    # Pelacakan, penyaluran, program, laporan, website, staf, audit, sistem
-│   └── site.js             # Menerapkan pengaturan situs (dari admin) ke halaman publik
+│   └── site.js             # Menerapkan pengaturan situs (dari API) ke halaman publik
+│
+├── server/                 # Backend Node.js + SQLite (API, auth, RBAC, audit, test)
+├── docs/BACKEND.md         # Rancangan & referensi API
 │
 └── assets/                 # Direktori aset gambar, logo, dan dokumen pendukung
 ```
