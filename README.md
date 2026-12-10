@@ -96,6 +96,16 @@ Buka menu **Admin** → situs menampilkan layar *Setup* (pertama kali) lalu laya
 
 > ⚠️ **Batasan penting (prototipe):** autentikasi dan data berjalan di browser (`localStorage`/`sessionStorage`), bukan di server. Siapa pun yang menguasai browser/perangkat dapat membaca atau mengubah data, dan pemeriksaan hak akses dapat dilewati lewat DevTools. Berkas cadangan memuat hash kata sandi staf — simpan di tempat aman. Untuk operasional sungguhan, pindahkan autentikasi, database, dan otorisasi ke backend (HTTPS + API), lalu ganti isi `js/store.js` dan `js/auth.js` dengan panggilan API (antarmuka `Store.*` / `Auth.*` sengaja dipertahankan).
 
+### 7. Backend API (server/)
+Backend Node.js + SQLite (tanpa dependensi npm) yang menegakkan login, hak akses, aturan keuangan, dan log audit di sisi server — pengganti `js/store.js` dan `js/auth.js`. Status: **API + 43 test otomatis selesai; frontend belum dipindahkan ke API**.
+
+```bash
+cd server
+npm start          # token setup Super Admin dicetak di console
+npm test
+```
+Rancangan, referensi API, model keamanan, batasan, dan rencana migrasi frontend: [docs/BACKEND.md](docs/BACKEND.md).
+
 ---
 
 ## 🛠️ Arsitektur & Teknologi
